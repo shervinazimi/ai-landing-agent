@@ -1,0 +1,62 @@
+{
+  "theme": {
+    "style": "Dark mode, glassmorphism, tech-focused, minimalist aesthetics",
+    "primaryColor": "#00FFA3",
+    "accentColor": "#6366F1"
+  },
+  "hero": {
+    "badge": "No-code complexity. Pure automation.",
+    "headline": "Stop building websites. Start deploying autonomous pipelines.",
+    "subheadline": "Shervin AI architects, codes, and launches high-converting websites while automating your social presence in minutes. Engineered for founders who ship.",
+    "primaryCta": "Deploy Your AI Site",
+    "secondaryCta": "Explore the Pipeline"
+  },
+  "features": [
+    {
+      "title": "Autonomous Web Engineering",
+      "description": "Don't settle for templates. Our engine writes clean, production-ready code tailored to your conversion goals.",
+      "metric": "10x Faster Deployment"
+    },
+    {
+      "title": "Integrated Social Engine",
+      "description": "Your site syncs with an automated content pipeline that pushes updates to your socials instantly.",
+      "metric": "95% Operational Efficiency"
+    },
+    {
+      "title": "Conversion-First Architecture",
+      "description": "Every element is tested and optimized for speed, SEO, and lead generation from day one.",
+      "metric": "30% Higher Conversion Rate"
+    }
+  ],
+  "workflowSteps": [
+    {
+      "stepNumber": "01",
+      "title": "Define Intent",
+      "detail": "Provide your business context and branding directives. Shervin AI handles the technical specification."
+    },
+    {
+      "stepNumber": "02",
+      "title": "Pipeline Generation",
+      "detail": "Our autonomous agents architect the stack, write the codebase, and configure your infrastructure."
+    },
+    {
+      "stepNumber": "03",
+      "title": "Ship & Scale",
+      "detail": "Go live with a single click. Manage content and social presence through the automated dashboard."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Shervin AI generate clean, maintainable code?",
+      "answer": "Absolutely. We output modular, performance-optimized code that you own entirely."
+    },
+    {
+      "question": "How does the social media automation work?",
+      "answer": "The platform monitors your site updates and leverages AI to generate and distribute content across your channels automatically."
+    },
+    {
+      "question": "Is this suitable for non-technical founders?",
+      "answer": "It is built for anyone, but designed with the technical precision that developers respect."
+    }
+  ]
+}

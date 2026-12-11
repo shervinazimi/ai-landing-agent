@@ -1,0 +1,17 @@
+{
+  "name": "ai-agency",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^2.30.0",
+    "dotenv": "^18.0.10",
+    "undici": "^7.30.2"
+  }
+}
