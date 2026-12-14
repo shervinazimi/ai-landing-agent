@@ -1,63 +1,64 @@
 {
-  "brandName": "SynapseFlow",
+  "brandName": "Shervin AI",
   "theme": {
-    "style": "Futuristic Minimalist Dark Mode",
-    "primaryColor": "#0F172A",
-    "accentColor": "#6366F1"
+    "style": "Dark Mode, Cyber-Minimalist, Technical",
+    "primaryColor": "#00FF9D",
+    "accentColor": "#7000FF"
   },
   "hero": {
-    "badge": "Next-Gen Autonomous Operations",
-    "headline": "Automate complex workflows in seconds, not sprints",
-    "subheadline": "SynapseFlow orchestrates your entire enterprise stack using self-healing AI agents. Connect APIs, eliminate repetitive operations, and achieve autonomous scale.",
-    "primaryCta": "Start Free Trial",
-    "secondaryCta": "Book Interactive Demo"
+    "badge": "Built by Shervin Azimi",
+    "headline": "Autonomous AI Pipelines for the Modern Web",
+    "subheadline": "Build, deploy, and scale custom AI agents that execute complex web automations with zero-shot reliability. Developer-first primitives for intelligent infrastructure.",
+    "primaryCta": "Deploy Your AI Agent",
+    "secondaryCta": "Explore Shervin AI",
+    "codePreviewSnippet": "const agent = new ShervinAI({ model: 'gpt-4o', context: 'web-automation' }); await agent.runWorkflow('https://app.example.com', { task: 'extract-data' });"
   },
   "features": [
     {
-      "title": "Autonomous Exception Handling",
-      "description": "Self-healing agents detect broken webhooks or schema shifts and resolve pipeline failures without human intervention.",
-      "metric": "99.9% Pipeline Uptime"
+      "title": "Zero-Shot Web Navigation",
+      "description": "Our custom navigation engine interprets DOM structures in real-time, allowing agents to interact with dynamic web interfaces without brittle selectors.",
+      "metric": "99.8% Success Rate"
     },
     {
-      "title": "Zero-Latency Model Routing",
-      "description": "Dynamically switches execution paths between foundation models to maximize speed, accuracy, and operational cost efficiency.",
-      "metric": "4.2x Faster Execution"
+      "title": "Latent Pipeline Optimization",
+      "description": "Engineered for speed, our agentic workflows run on distributed infrastructure to minimize inference latency and maximize task throughput.",
+      "metric": "40ms Response Time"
     },
     {
-      "title": "Instant Multi-Stack Sync",
-      "description": "Unifies disparate databases, CRMs, and internal tools through a single adaptive semantic layer.",
-      "metric": "85% Tool Consolidation"
+      "title": "Developer-First API",
+      "description": "Integrate powerful automation logic into your existing stack using clean, well-documented SDKs and standardized event-driven architecture.",
+      "metric": "100+ API Endpoints"
     }
   ],
   "workflowSteps": [
     {
       "stepNumber": "01",
-      "title": "Connect Integrations",
-      "detail": "Plug into your modern data stack, cloud providers, and SaaS apps with one-click secure OAuth connectors."
+      "title": "Define Intent",
+      "detail": "Declare your objective in plain language or structured schema, and let our compiler transform it into an execution blueprint."
     },
     {
       "stepNumber": "02",
-      "title": "Prompt Logic & Goals",
-      "detail": "Describe desired business outcomes in natural language; SynapseFlow generates deterministic, safe execution graphs."
+      "title": "Deploy Agent",
+      "detail": "Push your automation pipeline to the Shervin AI runtime environment with a single CLI command."
     },
     {
       "stepNumber": "03",
-      "title": "Scale Autonomously",
-      "detail": "Deploy monitored workflows that adapt continuously to enterprise-scale workloads with real-time auditability."
+      "title": "Monitor & Scale",
+      "detail": "Gain deep observability into agent decisions, execution logs, and performance metrics via our specialized dashboard."
     }
   ],
   "faq": [
     {
-      "question": "How does SynapseFlow differ from standard automation tools?",
-      "answer": "Unlike rule-based systems that break with any structural change, SynapseFlow uses contextual AI agents to interpret intent and dynamically adapt workflows when APIs or schemas change."
+      "question": "How does Shervin AI differ from standard RPA tools?",
+      "answer": "Shervin AI uses LLM-driven autonomous agents that adapt to UI changes dynamically, eliminating the need for rigid, manual selector maintenance."
     },
     {
-      "question": "Is enterprise data kept secure and private?",
-      "answer": "Yes. SynapseFlow is SOC2 Type II compliant, offers full zero-retention data privacy guarantees, and supports on-premise VPC deployments."
+      "question": "Can I integrate this into my existing Node.js stack?",
+      "answer": "Absolutely. Shervin AI is designed for developers, offering a robust TypeScript/Node.js SDK that integrates seamlessly into any modern codebase."
     },
     {
-      "question": "Do I need engineering resources to set it up?",
-      "answer": "No. Non-technical teams can build complex logic using natural language prompts, while developers retain full access to low-level code, webhooks, and custom endpoints."
+      "question": "Where can I follow Shervin's latest development?",
+      "answer": "Follow the journey on GitHub at https://github.com/shervinazimi and real-time updates on X at https://x.com/shervinai."
     }
   ]
 }
