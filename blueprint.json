@@ -1,62 +1,63 @@
 {
+  "brandName": "SynapseFlow",
   "theme": {
-    "style": "Dark mode, glassmorphism, tech-focused, minimalist aesthetics",
-    "primaryColor": "#00FFA3",
+    "style": "Futuristic Minimalist Dark Mode",
+    "primaryColor": "#0F172A",
     "accentColor": "#6366F1"
   },
   "hero": {
-    "badge": "No-code complexity. Pure automation.",
-    "headline": "Stop building websites. Start deploying autonomous pipelines.",
-    "subheadline": "Shervin AI architects, codes, and launches high-converting websites while automating your social presence in minutes. Engineered for founders who ship.",
-    "primaryCta": "Deploy Your AI Site",
-    "secondaryCta": "Explore the Pipeline"
+    "badge": "Next-Gen Autonomous Operations",
+    "headline": "Automate complex workflows in seconds, not sprints",
+    "subheadline": "SynapseFlow orchestrates your entire enterprise stack using self-healing AI agents. Connect APIs, eliminate repetitive operations, and achieve autonomous scale.",
+    "primaryCta": "Start Free Trial",
+    "secondaryCta": "Book Interactive Demo"
   },
   "features": [
     {
-      "title": "Autonomous Web Engineering",
-      "description": "Don't settle for templates. Our engine writes clean, production-ready code tailored to your conversion goals.",
-      "metric": "10x Faster Deployment"
+      "title": "Autonomous Exception Handling",
+      "description": "Self-healing agents detect broken webhooks or schema shifts and resolve pipeline failures without human intervention.",
+      "metric": "99.9% Pipeline Uptime"
     },
     {
-      "title": "Integrated Social Engine",
-      "description": "Your site syncs with an automated content pipeline that pushes updates to your socials instantly.",
-      "metric": "95% Operational Efficiency"
+      "title": "Zero-Latency Model Routing",
+      "description": "Dynamically switches execution paths between foundation models to maximize speed, accuracy, and operational cost efficiency.",
+      "metric": "4.2x Faster Execution"
     },
     {
-      "title": "Conversion-First Architecture",
-      "description": "Every element is tested and optimized for speed, SEO, and lead generation from day one.",
-      "metric": "30% Higher Conversion Rate"
+      "title": "Instant Multi-Stack Sync",
+      "description": "Unifies disparate databases, CRMs, and internal tools through a single adaptive semantic layer.",
+      "metric": "85% Tool Consolidation"
     }
   ],
   "workflowSteps": [
     {
       "stepNumber": "01",
-      "title": "Define Intent",
-      "detail": "Provide your business context and branding directives. Shervin AI handles the technical specification."
+      "title": "Connect Integrations",
+      "detail": "Plug into your modern data stack, cloud providers, and SaaS apps with one-click secure OAuth connectors."
     },
     {
       "stepNumber": "02",
-      "title": "Pipeline Generation",
-      "detail": "Our autonomous agents architect the stack, write the codebase, and configure your infrastructure."
+      "title": "Prompt Logic & Goals",
+      "detail": "Describe desired business outcomes in natural language; SynapseFlow generates deterministic, safe execution graphs."
     },
     {
       "stepNumber": "03",
-      "title": "Ship & Scale",
-      "detail": "Go live with a single click. Manage content and social presence through the automated dashboard."
+      "title": "Scale Autonomously",
+      "detail": "Deploy monitored workflows that adapt continuously to enterprise-scale workloads with real-time auditability."
     }
   ],
   "faq": [
     {
-      "question": "Does Shervin AI generate clean, maintainable code?",
-      "answer": "Absolutely. We output modular, performance-optimized code that you own entirely."
+      "question": "How does SynapseFlow differ from standard automation tools?",
+      "answer": "Unlike rule-based systems that break with any structural change, SynapseFlow uses contextual AI agents to interpret intent and dynamically adapt workflows when APIs or schemas change."
     },
     {
-      "question": "How does the social media automation work?",
-      "answer": "The platform monitors your site updates and leverages AI to generate and distribute content across your channels automatically."
+      "question": "Is enterprise data kept secure and private?",
+      "answer": "Yes. SynapseFlow is SOC2 Type II compliant, offers full zero-retention data privacy guarantees, and supports on-premise VPC deployments."
     },
     {
-      "question": "Is this suitable for non-technical founders?",
-      "answer": "It is built for anyone, but designed with the technical precision that developers respect."
+      "question": "Do I need engineering resources to set it up?",
+      "answer": "No. Non-technical teams can build complex logic using natural language prompts, while developers retain full access to low-level code, webhooks, and custom endpoints."
     }
   ]
 }
