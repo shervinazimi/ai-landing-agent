@@ -3,10 +3,15 @@ name: Auto Generate & Deploy Landing Page
 on:
   workflow_dispatch:
     inputs:
-      prompt:
-        description: 'موضوع یا پرامپت لندینگ پیج جدید را بنویسید'
+      topic:
+        description: "موضوع یا تمرکز لندینگ پیج جدید (اختیاری)"
         required: true
-        default: 'A sleek SaaS landing page for an AI workflow automation tool'
+        default: "Autonomous AI Agent pipelines, custom web automation, and developer-first AI tools"
+        type: string
+      style:
+        description: "سبک طراحی (مثلاً: Cyberpunk Dark, Minimalist Apple-style, Glassmorphism)"
+        required: false
+        default: "Sharp, technical, modern dark mode with subtle neon accents"
         type: string
 
 permissions:
@@ -23,8 +28,8 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -32,7 +37,13 @@ jobs:
       - name: Run AI Landing Agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          SITE_PROMPT: ${{ github.event.inputs.prompt }}
+          SITE_PROMPT: |
+            Brand Name: Shervin AI (MUST use exact brand name "Shervin AI", do NOT invent a fictional brand name).
+            Founder/Creator: Shervin Azimi.
+            Official Links to include in Header/Footer: GitHub (https://github.com/shervinazimi), X/Twitter (https://x.com/shervinai).
+            Focus/Topic: ${{ github.event.inputs.topic }}
+            Visual Style: ${{ github.event.inputs.style }}
+            Call to Action: "Deploy Your AI Agent" or "Explore Shervin AI".
         run: node generate_page.mjs
 
       - name: Commit and Push generated page
@@ -40,4 +51,4 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "Shervin AI Bot"
           git add .
-          git diff --quiet && git diff --staged --quiet || (git commit -m "feat: auto-generate landing page via AI agent" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "feat: auto-generate Shervin AI landing page" && git push)
