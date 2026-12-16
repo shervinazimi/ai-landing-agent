@@ -57,17 +57,19 @@ async function generateWithRetry(paramsBuilder) {
 
 async function runAgent1Architect(brief) {
   console.log(
-    "🧠 [Agent 1: Architect & Copywriter] در حال طراحی ساختار و محتوا برای Shervin AI...",
+    "🧠 [Agent 1: Architect & Copywriter] در حال تحلیل درخواست، تم و طراحی ساختار اختصاصی...",
   );
 
   const prompt = `
-You are an elite Conversion Copywriter and UX Architect working exclusively for "${BRAND_CONFIG.name}" (founded by ${BRAND_CONFIG.creator}).
-Analyze the topic/brief below and create a high-converting landing page blueprint in JSON format.
+You are an elite Conversion Copywriter, Creative Director, and UX Architect working exclusively for "${BRAND_CONFIG.name}" (founded by ${BRAND_CONFIG.creator}).
+Analyze the user's topic/brief carefully—including any explicit instructions about light/dark theme, colors, animations, layout style, or language (e.g. Persian/RTL or English/LTR).
 
 STRICT RULES:
 1. The brandName MUST be "${BRAND_CONFIG.name}". Never invent a fictional company name.
-2. Focus strictly on sharp, developer-first copywriting, clear value proposition, realistic metrics, and modern visual design tokens.
-3. Do NOT write any HTML or CSS.
+2. Detect requested visual mode: If the user asks for light theme (تم روشن / light mode / minimalist white / Apple style), set mode to "light" with crisp light background colors (#FFFFFF or #F8FAFC) and dark text. Otherwise default to "dark".
+3. Detect requested animations & layout vibe: Specify rich CSS/JS animations (e.g., floating hero elements, gradient shimmer, scroll-reveal fade-up, interactive hover tilt/glow) and tailor the section structure uniquely to the industry/topic so no two sites look identical.
+4. Match the copy language to the user's topic (if the topic is in Persian, write natural, persuasive Persian copy and set direction to "rtl"; otherwise write sharp English copy and set direction to "ltr").
+5. Do NOT write any HTML or CSS.
 
 Topic / Brief:
 ${brief}
@@ -82,14 +84,31 @@ ${brief}
         type: Type.OBJECT,
         properties: {
           brandName: { type: Type.STRING },
+          direction: { type: Type.STRING, description: "'ltr' or 'rtl'" },
           theme: {
             type: Type.OBJECT,
             properties: {
+              mode: { type: Type.STRING, description: "'light' or 'dark'" },
               style: { type: Type.STRING },
+              backgroundColor: { type: Type.STRING },
+              surfaceColor: { type: Type.STRING },
+              textColor: { type: Type.STRING },
               primaryColor: { type: Type.STRING },
               accentColor: { type: Type.STRING },
+              animationPlan: { type: Type.STRING },
+              layoutConcept: { type: Type.STRING },
             },
-            required: ["style", "primaryColor", "accentColor"],
+            required: [
+              "mode",
+              "style",
+              "backgroundColor",
+              "surfaceColor",
+              "textColor",
+              "primaryColor",
+              "accentColor",
+              "animationPlan",
+              "layoutConcept",
+            ],
           },
           hero: {
             type: Type.OBJECT,
@@ -99,7 +118,11 @@ ${brief}
               subheadline: { type: Type.STRING },
               primaryCta: { type: Type.STRING },
               secondaryCta: { type: Type.STRING },
-              codePreviewSnippet: { type: Type.STRING },
+              showcaseContent: {
+                type: Type.STRING,
+                description:
+                  "Interactive demo snippet, key stats, or visual showcase tailored to the topic (not necessarily code unless technical)",
+              },
             },
             required: [
               "badge",
@@ -107,7 +130,7 @@ ${brief}
               "subheadline",
               "primaryCta",
               "secondaryCta",
-              "codePreviewSnippet",
+              "showcaseContent",
             ],
           },
           features: {
@@ -148,6 +171,7 @@ ${brief}
         },
         required: [
           "brandName",
+          "direction",
           "theme",
           "hero",
           "features",
@@ -159,7 +183,6 @@ ${brief}
   }));
 
   const blueprint = JSON.parse(response.text);
-  // اطمینان قطعی از حفظ نام برند حتی در صورت خطای مدل
   blueprint.brandName = BRAND_CONFIG.name;
 
   fs.writeFileSync(
@@ -167,33 +190,39 @@ ${brief}
     JSON.stringify(blueprint, null, 2),
     "utf-8",
   );
-  console.log("✅ [Agent 1] فایل blueprint.json با موفقیت ساخته شد.");
+  console.log(
+    `✅ [Agent 1] بلوپرینت با تم [${blueprint.theme.mode}] و چیدمان [${blueprint.theme.layoutConcept}] ساخته شد.`,
+  );
   return blueprint;
 }
 
 async function runAgent2Frontend(blueprint) {
   console.log(
-    "🎨 [Agent 2: Frontend UI Engineer] در حال کدنویسی HTML + Tailwind + Interactive JS...",
+    "🎨 [Agent 2: Frontend UI Engineer] در حال کدنویسی HTML + Tailwind + انیمیشن‌های اختصاصی...",
   );
 
   const prompt = `
-You are a Senior Frontend UI Engineer specializing in Tailwind CSS and high-craft SaaS landing pages (inspired by Linear, Vercel, and Raycast).
-Build a complete, single-file, responsive, interactive HTML5 landing page strictly using the provided JSON blueprint.
+You are an Award-Winning Creative Frontend Engineer (Awwwards level) specializing in Tailwind CSS, custom CSS keyframe animations, and bespoke landing pages.
+Build a complete, single-file, responsive, interactive HTML5 landing page strictly adhering to the provided JSON blueprint—especially its "theme.mode" (LIGHT vs DARK), colors, direction ("ltr" or "rtl"), "layoutConcept", and "animationPlan".
 
-Technical & Interactive Requirements:
-1. Include Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
-2. Use Google Fonts ('Inter' and 'JetBrains Mono') and smooth scrolling (html { scroll-behavior: smooth; }).
-3. Aesthetic: Ultra-clean modern dark-mode (#09090B background, subtle zinc-800/60 borders, glassmorphism navbar, crisp typography, subtle radial gradient glow).
-4. Sticky Navbar: Display "${BRAND_CONFIG.name}" with a crisp inline SVG logo mark, working anchor links (#features, #workflow, #faq), and a primary CTA button.
-5. Hero Section: Render badge, headline, subheadline, primary & secondary CTA buttons, AND an interactive terminal/code preview card showing the "codePreviewSnippet" from the blueprint with a working "Copy" button.
-6. Features Grid: Render all features with bold metrics and inline SVG icons.
-7. 3-Step Workflow: Clean horizontal or vertical connected timeline/cards.
-8. Interactive FAQ Accordion: Use clean vanilla JavaScript so clicking any question smoothly toggles its answer and rotates a "+" / chevron icon.
-9. Interactive Quick-Start Modal: Clicking any primary CTA button opens a sleek modal dialog showing how to clone/run the Shervin AI pipeline (with GitHub link) and a close button (ESC or click outside to close).
-10. Footer: Include "Autonomous Pipeline by ${BRAND_CONFIG.name}" and working external links (target="_blank" rel="noopener noreferrer") to:
-    - GitHub: ${BRAND_CONFIG.githubUrl}
-    - X (Twitter): ${BRAND_CONFIG.xUrl} (${BRAND_CONFIG.xHandle})
-11. Return ONLY raw valid HTML code starting with <!DOCTYPE html>. Do NOT wrap in markdown code blocks (\`\`\`html).
+CRITICAL DESIGN & ANIMATION RULES:
+1. Respect Theme Mode 100%:
+   - If theme.mode is "light", build a bright, airy, high-contrast LIGHT-MODE interface (e.g., pure white / soft slate backgrounds, crisp shadows, dark readable typography). Do NOT make it dark!
+   - If theme.mode is "dark", build a sleek dark-mode interface using the blueprint's dark palette.
+2. Unique Layout Per Project:
+   - Adapt the visual structure and hero layout to match "theme.layoutConcept" (e.g., split editorial hero, bento-grid showcase, centered glass card, floating interactive preview) instead of repeating a generic template.
+3. Rich Custom Animations (CSS + JS):
+   - Include a <style> block with custom @keyframes (e.g., float, pulseGlow, gradientShift, slideUpFade) and smooth transitions.
+   - Add an IntersectionObserver script in vanilla JS that animates elements smoothly as the user scrolls down the page (reveal-on-scroll).
+   - Add tactile hover micro-interactions on cards, buttons, and icons.
+4. Technical Requirements:
+   - Include Tailwind CSS via CDN: <script src="https://cdn.tailwindcss.com"></script>
+   - Set <html lang="${blueprint.direction === "rtl" ? "fa" : "en"}" dir="${blueprint.direction}">. If dir="rtl", load Google Font 'Vazirmatn'; if 'ltr', load 'Inter' and 'JetBrains Mono'.
+   - Sticky Navbar with "${BRAND_CONFIG.name}" + unique custom inline SVG logo tailored to the topic, working anchor links (#features, #workflow, #faq), and primary CTA.
+   - Hero Section tailored to the topic with interactive showcase card ("hero.showcaseContent") and working interactive button/copy action.
+   - Features section (e.g., Bento grid or asymmetric cards), Workflow steps, interactive FAQ Accordion, and interactive Quick-Start Modal on CTA click.
+   - Footer with "Autonomous Pipeline by ${BRAND_CONFIG.name}" and working external links (target="_blank" rel="noopener noreferrer") to GitHub (${BRAND_CONFIG.githubUrl}) and X (${BRAND_CONFIG.xUrl} / ${BRAND_CONFIG.xHandle}).
+   - Return ONLY raw valid HTML code starting with <!DOCTYPE html>. Do NOT wrap in markdown code blocks.
 
 JSON Blueprint:
 ${JSON.stringify(blueprint, null, 2)}
@@ -210,10 +239,8 @@ ${JSON.stringify(blueprint, null, 2)}
     .replace(/```\s*$/i, "")
     .trim();
 
-  // ذخیره فایل اصلی سایت
   fs.writeFileSync("index.html", htmlCode, "utf-8");
 
-  // ذخیره نسخه آرشیو با تاریخ روز برای نگهداری تاریخچه طراحی‌ها
   if (!fs.existsSync("archive")) {
     fs.mkdirSync("archive");
   }
