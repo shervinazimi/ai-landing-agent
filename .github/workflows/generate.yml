@@ -42,7 +42,7 @@ jobs:
           SITE_PROMPT: |
             Brand Name: Shervin AI (MUST use exact brand name "Shervin AI", do NOT invent a fictional brand name).
             Founder/Creator: Shervin Azimi.
-            Official Links to include in Header/Footer: GitHub (https://github.com/shervinazimi), X/Twitter (https://x.com/@aiwithshervin).
+            Official Links to include in Header/Footer: GitHub (https://github.com/shervinazimi), X/Twitter (https://x.com/aiwithshervin).
             Focus/Topic: ${{ github.event.client_payload.topic || github.event.inputs.topic || 'Autonomous AI Agent pipelines, custom web automation, and developer-first AI tools' }}
             Visual Style: ${{ github.event.client_payload.style || github.event.inputs.style || 'Sharp, technical, modern dark mode with subtle neon accents' }}
             Call to Action: "Deploy Your AI Agent" or "Explore Shervin AI".
