@@ -1,60 +1,67 @@
 {
   "brandName": "Shervin AI",
+  "direction": "rtl",
   "theme": {
-    "style": "Modern dark mode with sharp neon accents",
-    "primaryColor": "#00FFA3",
-    "accentColor": "#7000FF"
+    "mode": "light",
+    "style": "minimalist professional",
+    "backgroundColor": "#F8FAFC",
+    "surfaceColor": "#FFFFFF",
+    "textColor": "#1E293B",
+    "primaryColor": "#6366F1",
+    "accentColor": "#F43F5E",
+    "animationPlan": "scroll-reveal fade-up, smooth parallax, interactive hover tilt with soft shadows",
+    "layoutConcept": "asymmetric grid with generous whitespace and organic typography"
   },
   "hero": {
-    "badge": "Automated Commerce Intelligence",
-    "headline": "Build Your Intelligent Car Retailer in Seconds",
-    "subheadline": "Leverage Shervin Azimi’s proprietary agent architecture to deploy a fully autonomous, AI-driven vehicle storefront. High-performance, scalable, and ready to convert.",
-    "primaryCta": "Deploy Your AI Agent",
-    "secondaryCta": "Explore Shervin AI",
-    "codePreviewSnippet": "const store = new ShervinAgent({ domain: 'auto-retail', model: 'gpt-4-turbo', autonomous: true }); await store.deploy();"
+    "badge": "تحول در مدیریت کافی‌شاپ با هوش مصنوعی شروین",
+    "headline": "تجربه قهوه هوشمند، دقیق و مشتری‌مدار",
+    "subheadline": "شروین ای‌آی با بهینه‌سازی فرآیندهای سفارش، مدیریت انبار و تحلیل رفتار مشتری، کافی‌شاپ شما را به سطح جدیدی از کارایی می‌رساند.",
+    "primaryCta": "Explore Shervin AI",
+    "secondaryCta": "Deploy Your AI Agent",
+    "showcaseContent": "یک داشبورد زنده که در لحظه تحلیل می‌کند کدام محصولات در کدام ساعات روز بیشترین تقاضا را دارند"
   },
   "features": [
     {
-      "title": "Autonomous Inventory Sync",
-      "description": "Real-time synchronization of vehicle specs and pricing with AI-driven market adjustment logic.",
-      "metric": "99.9% Data Accuracy"
+      "title": "پیش‌بینی دقیق تقاضا",
+      "description": "استفاده از الگوریتم‌های یادگیری ماشین برای کاهش ضایعات مواد اولیه و بهینه‌سازی موجودی.",
+      "metric": "۳۰٪ کاهش ضایعات"
     },
     {
-      "title": "Neural Sales Engine",
-      "description": "Adaptive conversational agents that handle customer inquiries and negotiate terms 24/7.",
-      "metric": "4x Higher Conversion"
+      "title": "دستیار هوشمند مشتریان",
+      "description": "پاسخگویی آنی به سوالات و ثبت سفارش‌های شخصی‌سازی شده از طریق عامل‌های هوشمند.",
+      "metric": "۹۹٪ رضایت مشتری"
     },
     {
-      "title": "Global Deployment Ready",
-      "description": "Built on a high-availability infrastructure engineered by Shervin Azimi for infinite scale.",
-      "metric": "<50ms Latency"
+      "title": "تحلیل هوشمند عملکرد",
+      "description": "گزارش‌های جامع از ساعات اوج ترافیک و پرفروش‌ترین آیتم‌های منو به صورت لحظه‌ای.",
+      "metric": "۲ برابر سرعت گزارش‌گیری"
     }
   ],
   "workflowSteps": [
     {
-      "stepNumber": "01",
-      "title": "Connect Data Sources",
-      "detail": "Link your existing vehicle inventory feed to our secure neural pipeline."
+      "stepNumber": "۰۱",
+      "title": "یکپارچه‌سازی سیستم",
+      "detail": "اتصال سریع زیرساخت‌های فروشگاهی شما به پلتفرم هوشمند شروین."
     },
     {
-      "stepNumber": "02",
-      "title": "Configure Agent Logic",
-      "detail": "Define your pricing strategy and brand persona for the AI Sales Agent."
+      "stepNumber": "۰۲",
+      "title": "آموزش مدل‌های هوشمند",
+      "detail": "شخصی‌سازی الگوریتم‌ها بر اساس منو، عادات خرید مشتریان و سبک خاص کافی‌شاپ شما."
     },
     {
-      "stepNumber": "03",
-      "title": "Deploy to Edge",
-      "detail": "Push your storefront to our global edge network for instant global accessibility."
+      "stepNumber": "۰۳",
+      "title": "بهره‌برداری و بهینه‌سازی",
+      "detail": "فعال‌سازی دستیاران خودکار و مشاهده افزایش سودآوری و کارایی عملیاتی."
     }
   ],
   "faq": [
     {
-      "question": "Does Shervin AI integrate with existing dealer management systems?",
-      "answer": "Yes, our API-first architecture supports seamless integration with most standard DMS providers via REST and GraphQL."
+      "question": "آیا پیاده‌سازی این سیستم پیچیده است؟",
+      "answer": "خیر، سیستم ما به گونه‌ای طراحی شده که با ساده‌ترین زیرساخت‌ها سازگار است و نصب آن در کوتاه‌ترین زمان انجام می‌شود."
     },
     {
-      "question": "Can I customize the visual identity of the store?",
-      "answer": "Absolutely. Our platform provides a modular UI kit that allows full aesthetic control while maintaining performance optimization."
+      "question": "امنیت داده‌های مشتریان چگونه تامین می‌شود؟",
+      "answer": "تمام داده‌ها در بستر شروین ای‌آی با استانداردهای رمزنگاری سطح بالا محافظت می‌شوند و حریم خصوصی اولویت اول ماست."
     }
   ]
 }
