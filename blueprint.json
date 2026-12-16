@@ -1,60 +1,60 @@
 {
   "brandName": "Shervin AI",
   "theme": {
-    "style": "Modern dark mode, minimalist layout with high contrast, sharp geometric elements and neon cyan accents.",
-    "primaryColor": "#0A0A0A",
-    "accentColor": "#00F2FF"
+    "style": "Modern dark mode with sharp neon accents",
+    "primaryColor": "#00FFA3",
+    "accentColor": "#7000FF"
   },
   "hero": {
-    "badge": "Built by Shervin Azimi",
-    "headline": "Automating Ophthalmic Diagnostics with Intelligent AI Agents",
-    "subheadline": "Precision diagnostics, automated scheduling, and advanced patient imaging analysis powered by high-performance neural networks.",
+    "badge": "Automated Commerce Intelligence",
+    "headline": "Build Your Intelligent Car Retailer in Seconds",
+    "subheadline": "Leverage Shervin Azimi’s proprietary agent architecture to deploy a fully autonomous, AI-driven vehicle storefront. High-performance, scalable, and ready to convert.",
     "primaryCta": "Deploy Your AI Agent",
     "secondaryCta": "Explore Shervin AI",
-    "codePreviewSnippet": "import { ShervinEyeAgent } from '@shervin/ai'; const agent = new ShervinEyeAgent({ model: 'retina-v4', precision: 0.999 }); await agent.scan(patientData);"
+    "codePreviewSnippet": "const store = new ShervinAgent({ domain: 'auto-retail', model: 'gpt-4-turbo', autonomous: true }); await store.deploy();"
   },
   "features": [
     {
-      "title": "Automated Retinal Analysis",
-      "description": "Deep learning models trained on millions of scans to identify ocular pathologies in real-time.",
-      "metric": "99.8% Accuracy"
+      "title": "Autonomous Inventory Sync",
+      "description": "Real-time synchronization of vehicle specs and pricing with AI-driven market adjustment logic.",
+      "metric": "99.9% Data Accuracy"
     },
     {
-      "title": "Seamless EHR Integration",
-      "description": "Enterprise-grade API endpoints designed for rapid deployment into existing clinical infrastructures.",
-      "metric": "50ms Latency"
+      "title": "Neural Sales Engine",
+      "description": "Adaptive conversational agents that handle customer inquiries and negotiate terms 24/7.",
+      "metric": "4x Higher Conversion"
     },
     {
-      "title": "Predictive Patient Workflow",
-      "description": "AI-driven scheduling and patient triaging to optimize clinic throughput and reduce wait times.",
-      "metric": "40% Higher Efficiency"
+      "title": "Global Deployment Ready",
+      "description": "Built on a high-availability infrastructure engineered by Shervin Azimi for infinite scale.",
+      "metric": "<50ms Latency"
     }
   ],
   "workflowSteps": [
     {
       "stepNumber": "01",
       "title": "Connect Data Sources",
-      "detail": "Securely link your clinical imaging hardware directly to Shervin AI via our encrypted API bridge."
+      "detail": "Link your existing vehicle inventory feed to our secure neural pipeline."
     },
     {
       "stepNumber": "02",
-      "title": "Deploy Inference Agents",
-      "detail": "Activate custom-trained diagnostic agents tailored for your specific clinic needs."
+      "title": "Configure Agent Logic",
+      "detail": "Define your pricing strategy and brand persona for the AI Sales Agent."
     },
     {
       "stepNumber": "03",
-      "title": "Automated Clinical Reports",
-      "detail": "Receive actionable, human-verified diagnostic summaries generated instantly for physician review."
+      "title": "Deploy to Edge",
+      "detail": "Push your storefront to our global edge network for instant global accessibility."
     }
   ],
   "faq": [
     {
-      "question": "How does Shervin AI ensure patient data privacy?",
-      "answer": "We utilize military-grade encryption and adhere strictly to HIPAA/GDPR standards to ensure all diagnostic data remains localized and private."
+      "question": "Does Shervin AI integrate with existing dealer management systems?",
+      "answer": "Yes, our API-first architecture supports seamless integration with most standard DMS providers via REST and GraphQL."
     },
     {
-      "question": "Can this be integrated with current ophthalmology hardware?",
-      "answer": "Yes, our agentic framework is hardware-agnostic and compatible with major industry-standard imaging devices."
+      "question": "Can I customize the visual identity of the store?",
+      "answer": "Absolutely. Our platform provides a modular UI kit that allows full aesthetic control while maintaining performance optimization."
     }
   ]
 }
