@@ -1,64 +1,60 @@
 {
   "brandName": "Shervin AI",
   "theme": {
-    "style": "Dark Mode, Cyber-Minimalist, Technical",
-    "primaryColor": "#00FF9D",
-    "accentColor": "#7000FF"
+    "style": "Modern dark mode, minimalist layout with high contrast, sharp geometric elements and neon cyan accents.",
+    "primaryColor": "#0A0A0A",
+    "accentColor": "#00F2FF"
   },
   "hero": {
     "badge": "Built by Shervin Azimi",
-    "headline": "Autonomous AI Pipelines for the Modern Web",
-    "subheadline": "Build, deploy, and scale custom AI agents that execute complex web automations with zero-shot reliability. Developer-first primitives for intelligent infrastructure.",
+    "headline": "Automating Ophthalmic Diagnostics with Intelligent AI Agents",
+    "subheadline": "Precision diagnostics, automated scheduling, and advanced patient imaging analysis powered by high-performance neural networks.",
     "primaryCta": "Deploy Your AI Agent",
     "secondaryCta": "Explore Shervin AI",
-    "codePreviewSnippet": "const agent = new ShervinAI({ model: 'gpt-4o', context: 'web-automation' }); await agent.runWorkflow('https://app.example.com', { task: 'extract-data' });"
+    "codePreviewSnippet": "import { ShervinEyeAgent } from '@shervin/ai'; const agent = new ShervinEyeAgent({ model: 'retina-v4', precision: 0.999 }); await agent.scan(patientData);"
   },
   "features": [
     {
-      "title": "Zero-Shot Web Navigation",
-      "description": "Our custom navigation engine interprets DOM structures in real-time, allowing agents to interact with dynamic web interfaces without brittle selectors.",
-      "metric": "99.8% Success Rate"
+      "title": "Automated Retinal Analysis",
+      "description": "Deep learning models trained on millions of scans to identify ocular pathologies in real-time.",
+      "metric": "99.8% Accuracy"
     },
     {
-      "title": "Latent Pipeline Optimization",
-      "description": "Engineered for speed, our agentic workflows run on distributed infrastructure to minimize inference latency and maximize task throughput.",
-      "metric": "40ms Response Time"
+      "title": "Seamless EHR Integration",
+      "description": "Enterprise-grade API endpoints designed for rapid deployment into existing clinical infrastructures.",
+      "metric": "50ms Latency"
     },
     {
-      "title": "Developer-First API",
-      "description": "Integrate powerful automation logic into your existing stack using clean, well-documented SDKs and standardized event-driven architecture.",
-      "metric": "100+ API Endpoints"
+      "title": "Predictive Patient Workflow",
+      "description": "AI-driven scheduling and patient triaging to optimize clinic throughput and reduce wait times.",
+      "metric": "40% Higher Efficiency"
     }
   ],
   "workflowSteps": [
     {
       "stepNumber": "01",
-      "title": "Define Intent",
-      "detail": "Declare your objective in plain language or structured schema, and let our compiler transform it into an execution blueprint."
+      "title": "Connect Data Sources",
+      "detail": "Securely link your clinical imaging hardware directly to Shervin AI via our encrypted API bridge."
     },
     {
       "stepNumber": "02",
-      "title": "Deploy Agent",
-      "detail": "Push your automation pipeline to the Shervin AI runtime environment with a single CLI command."
+      "title": "Deploy Inference Agents",
+      "detail": "Activate custom-trained diagnostic agents tailored for your specific clinic needs."
     },
     {
       "stepNumber": "03",
-      "title": "Monitor & Scale",
-      "detail": "Gain deep observability into agent decisions, execution logs, and performance metrics via our specialized dashboard."
+      "title": "Automated Clinical Reports",
+      "detail": "Receive actionable, human-verified diagnostic summaries generated instantly for physician review."
     }
   ],
   "faq": [
     {
-      "question": "How does Shervin AI differ from standard RPA tools?",
-      "answer": "Shervin AI uses LLM-driven autonomous agents that adapt to UI changes dynamically, eliminating the need for rigid, manual selector maintenance."
+      "question": "How does Shervin AI ensure patient data privacy?",
+      "answer": "We utilize military-grade encryption and adhere strictly to HIPAA/GDPR standards to ensure all diagnostic data remains localized and private."
     },
     {
-      "question": "Can I integrate this into my existing Node.js stack?",
-      "answer": "Absolutely. Shervin AI is designed for developers, offering a robust TypeScript/Node.js SDK that integrates seamlessly into any modern codebase."
-    },
-    {
-      "question": "Where can I follow Shervin's latest development?",
-      "answer": "Follow the journey on GitHub at https://github.com/shervinazimi and real-time updates on X at https://x.com/shervinai."
+      "question": "Can this be integrated with current ophthalmology hardware?",
+      "answer": "Yes, our agentic framework is hardware-agnostic and compatible with major industry-standard imaging devices."
     }
   ]
 }

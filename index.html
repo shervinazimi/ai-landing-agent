@@ -3,131 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shervin AI | Autonomous Pipelines</title>
+    <title>Shervin AI | Autonomous Ophthalmic Diagnostics</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #09090B; color: #FAFAFA; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .glass { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(63, 63, 70, 0.4); }
-        .gradient-glow { position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(112, 0, 255, 0.15) 0%, transparent 70%); pointer-events: none; }
+        .glass { background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(12px); border: 1px solid #27272A; }
+        .glow { radial-gradient(circle at 50% -20%, #00F2FF20 0%, transparent 70%); }
     </style>
 </head>
-<body class="antialiased selection:bg-[#00FF9D]/20">
-
-    <div class="gradient-glow"></div>
+<body class="antialiased selection:bg-[#00F2FF] selection:text-black">
+    <div class="fixed inset-0 pointer-events-none glow"></div>
 
     <nav class="fixed w-full z-50 glass border-b border-zinc-800">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="#00FF9D"><path d="M12 2L2 22h20L12 2zm0 4l7 14H5l7-14z"/></svg>
-                <span class="font-bold text-xl tracking-tight">Shervin AI</span>
-            </div>
-            <div class="hidden md:flex gap-8 text-sm font-medium text-zinc-400">
+            <a href="#" class="flex items-center gap-2 font-bold text-xl tracking-tighter">
+                <div class="w-6 h-6 bg-[#00F2FF] rounded-sm"></div>Shervin AI
+            </a>
+            <div class="hidden md:flex gap-8 text-sm text-zinc-400">
                 <a href="#features" class="hover:text-white transition">Features</a>
                 <a href="#workflow" class="hover:text-white transition">Workflow</a>
                 <a href="#faq" class="hover:text-white transition">FAQ</a>
             </div>
-            <button onclick="toggleModal(true)" class="bg-white text-black px-4 py-2 rounded-full text-sm font-semibold hover:bg-zinc-200 transition">Get Started</button>
+            <button onclick="toggleModal(true)" class="bg-white text-black px-4 py-2 rounded-full text-sm font-semibold hover:bg-[#00F2FF] transition">Deploy Agent</button>
         </div>
     </nav>
 
     <main class="pt-32 pb-24 px-6 max-w-6xl mx-auto">
         <section class="text-center mb-32">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900 text-xs text-zinc-400 mb-6">
-                <span class="w-2 h-2 rounded-full bg-[#00FF9D]"></span> Built by Shervin Azimi
+            <div class="inline-flex items-center gap-2 px-3 py-1 border border-zinc-800 rounded-full text-xs text-zinc-400 mb-6 bg-zinc-900/50">
+                <span class="w-2 h-2 rounded-full bg-[#00F2FF]"></span> Built by Shervin Azimi
             </div>
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-zinc-500">Autonomous AI Pipelines<br>for the Modern Web</h1>
-            <p class="text-lg text-zinc-400 max-w-2xl mx-auto mb-10">Build, deploy, and scale custom AI agents that execute complex web automations with zero-shot reliability. Developer-first primitives for intelligent infrastructure.</p>
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tighter mb-6 leading-[1.1]">Automating Ophthalmic <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00F2FF] to-blue-500">Diagnostics</span></h1>
+            <p class="text-zinc-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">Precision diagnostics, automated scheduling, and advanced patient imaging analysis powered by high-performance neural networks.</p>
             <div class="flex gap-4 justify-center">
-                <button onclick="toggleModal(true)" class="bg-[#00FF9D] text-black px-8 py-3 rounded-lg font-semibold hover:opacity-90 transition">Deploy Your AI Agent</button>
-                <a href="#features" class="border border-zinc-800 px-8 py-3 rounded-lg hover:bg-zinc-900 transition">Explore Shervin AI</a>
+                <button onclick="toggleModal(true)" class="bg-[#00F2FF] text-black px-8 py-3 rounded-full font-bold hover:opacity-90 transition">Deploy Your AI Agent</button>
+                <button class="border border-zinc-800 px-8 py-3 rounded-full hover:bg-zinc-900 transition">Explore Shervin AI</button>
             </div>
 
-            <div class="mt-16 bg-zinc-900 p-6 rounded-xl border border-zinc-800 text-left relative group">
-                <div class="flex justify-between items-center mb-4 text-xs text-zinc-500 font-mono">
-                    <span>agent.ts</span>
-                    <button onclick="copySnippet()" class="hover:text-white transition">Copy</button>
+            <div class="mt-16 w-full max-w-3xl mx-auto border border-zinc-800 rounded-xl overflow-hidden glass shadow-2xl">
+                <div class="flex items-center justify-between px-4 py-2 border-b border-zinc-800">
+                    <span class="text-zinc-500 text-xs font-mono">agent-pipeline.ts</span>
+                    <button onclick="copyCode()" class="text-xs text-zinc-400 hover:text-white transition">Copy Code</button>
                 </div>
-                <code class="text-[#00FF9D] text-sm block overflow-x-auto font-mono">const agent = new ShervinAI({ model: 'gpt-4o', context: 'web-automation' }); await agent.runWorkflow('https://app.example.com', { task: 'extract-data' });</code>
+                <div class="p-6 text-left overflow-x-auto">
+                    <pre class="text-[#00F2FF] font-mono text-sm" id="code-snippet">import { ShervinEyeAgent } from '@shervin/ai'; const agent = new ShervinEyeAgent({ model: 'retina-v4', precision: 0.999 }); await agent.scan(patientData);</pre>
+                </div>
             </div>
         </section>
 
-        <section id="features" class="mb-32">
-            <h2 class="text-3xl font-bold mb-12">Engineered for Performance</h2>
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="p-6 border border-zinc-800 rounded-xl bg-zinc-900/50">
-                    <div class="text-2xl font-bold mb-2">99.8%</div>
-                    <h3 class="font-semibold mb-2">Zero-Shot Web Navigation</h3>
-                    <p class="text-sm text-zinc-400">Our custom navigation engine interprets DOM structures in real-time, allowing agents to interact with dynamic web interfaces.</p>
-                </div>
-                <div class="p-6 border border-zinc-800 rounded-xl bg-zinc-900/50">
-                    <div class="text-2xl font-bold mb-2">40ms</div>
-                    <h3 class="font-semibold mb-2">Latent Pipeline Optimization</h3>
-                    <p class="text-sm text-zinc-400">Engineered for speed, our agentic workflows run on distributed infrastructure to minimize inference latency.</p>
-                </div>
-                <div class="p-6 border border-zinc-800 rounded-xl bg-zinc-900/50">
-                    <div class="text-2xl font-bold mb-2">100+</div>
-                    <h3 class="font-semibold mb-2">Developer-First API</h3>
-                    <p class="text-sm text-zinc-400">Integrate powerful automation logic into your existing stack using clean, well-documented SDKs.</p>
-                </div>
+        <section id="features" class="grid md:grid-cols-3 gap-8 mb-32">
+            <div class="p-8 border border-zinc-800 rounded-2xl bg-zinc-900/30">
+                <h3 class="text-xl font-bold mb-3">Automated Retinal Analysis</h3>
+                <p class="text-zinc-400 text-sm mb-4">Deep learning models trained on millions of scans to identify ocular pathologies in real-time.</p>
+                <span class="text-[#00F2FF] font-bold">99.8% Accuracy</span>
+            </div>
+            <div class="p-8 border border-zinc-800 rounded-2xl bg-zinc-900/30">
+                <h3 class="text-xl font-bold mb-3">Seamless EHR Integration</h3>
+                <p class="text-zinc-400 text-sm mb-4">Enterprise-grade API endpoints designed for rapid deployment into existing clinical infrastructures.</p>
+                <span class="text-[#00F2FF] font-bold">50ms Latency</span>
+            </div>
+            <div class="p-8 border border-zinc-800 rounded-2xl bg-zinc-900/30">
+                <h3 class="text-xl font-bold mb-3">Predictive Patient Workflow</h3>
+                <p class="text-zinc-400 text-sm mb-4">AI-driven scheduling and patient triaging to optimize clinic throughput and reduce wait times.</p>
+                <span class="text-[#00F2FF] font-bold">40% Higher Efficiency</span>
             </div>
         </section>
 
         <section id="workflow" class="mb-32">
-            <h2 class="text-3xl font-bold mb-12">The 3-Step Lifecycle</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="space-y-2"><div class="text-[#7000FF] font-mono text-xl">01</div><h3 class="font-bold">Define Intent</h3><p class="text-zinc-400 text-sm">Declare your objective in plain language or structured schema.</p></div>
-                <div class="space-y-2"><div class="text-[#7000FF] font-mono text-xl">02</div><h3 class="font-bold">Deploy Agent</h3><p class="text-zinc-400 text-sm">Push your pipeline to the Shervin AI runtime environment via CLI.</p></div>
-                <div class="space-y-2"><div class="text-[#7000FF] font-mono text-xl">03</div><h3 class="font-bold">Monitor & Scale</h3><p class="text-zinc-400 text-sm">Gain deep observability into agent decisions and performance.</p></div>
+            <h2 class="text-3xl font-bold mb-12">Clinical Integration Flow</h2>
+            <div class="space-y-6">
+                <div class="flex gap-6 items-start">
+                    <div class="text-4xl font-bold text-zinc-800">01</div>
+                    <div><h4 class="text-lg font-semibold">Connect Data Sources</h4><p class="text-zinc-400">Securely link your clinical imaging hardware directly to Shervin AI via our encrypted API bridge.</p></div>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div class="text-4xl font-bold text-zinc-800">02</div>
+                    <div><h4 class="text-lg font-semibold">Deploy Inference Agents</h4><p class="text-zinc-400">Activate custom-trained diagnostic agents tailored for your specific clinic needs.</p></div>
+                </div>
+                <div class="flex gap-6 items-start">
+                    <div class="text-4xl font-bold text-zinc-800">03</div>
+                    <div><h4 class="text-lg font-semibold">Automated Clinical Reports</h4><p class="text-zinc-400">Receive actionable, human-verified diagnostic summaries generated instantly for physician review.</p></div>
+                </div>
             </div>
         </section>
 
         <section id="faq" class="max-w-2xl mx-auto">
-            <h2 class="text-3xl font-bold mb-12">Frequently Asked Questions</h2>
+            <h2 class="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
             <div class="space-y-4">
-                <div class="border border-zinc-800 rounded-lg">
-                    <button class="w-full text-left p-4 flex justify-between font-medium" onclick="toggleFaq(this)">How does Shervin AI differ from standard RPA tools? <span class="text-[#00FF9D]">+</span></button>
-                    <div class="hidden p-4 pt-0 text-sm text-zinc-400">Shervin AI uses LLM-driven autonomous agents that adapt to UI changes dynamically, eliminating the need for rigid, manual selector maintenance.</div>
+                <div class="border-b border-zinc-800">
+                    <button class="w-full flex justify-between py-4 text-left font-medium faq-toggle">How does Shervin AI ensure patient data privacy? <span>+</span></button>
+                    <div class="hidden pb-4 text-zinc-400 text-sm">We utilize military-grade encryption and adhere strictly to HIPAA/GDPR standards to ensure all diagnostic data remains localized and private.</div>
                 </div>
-                <div class="border border-zinc-800 rounded-lg">
-                    <button class="w-full text-left p-4 flex justify-between font-medium" onclick="toggleFaq(this)">Can I integrate this into my existing Node.js stack? <span class="text-[#00FF9D]">+</span></button>
-                    <div class="hidden p-4 pt-0 text-sm text-zinc-400">Absolutely. Shervin AI is designed for developers, offering a robust TypeScript/Node.js SDK that integrates seamlessly into any modern codebase.</div>
+                <div class="border-b border-zinc-800">
+                    <button class="w-full flex justify-between py-4 text-left font-medium faq-toggle">Can this be integrated with current ophthalmology hardware? <span>+</span></button>
+                    <div class="hidden pb-4 text-zinc-400 text-sm">Yes, our agentic framework is hardware-agnostic and compatible with major industry-standard imaging devices.</div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-zinc-800 mt-24 py-12 text-center">
-        <p class="text-sm text-zinc-500 mb-4">Autonomous Pipeline by Shervin AI</p>
-        <div class="flex justify-center gap-6">
-            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="text-sm hover:text-[#00FF9D]">GitHub</a>
-            <a href="https://x.com/aiwithshervin" target="_blank" class="text-sm hover:text-[#00FF9D]">X (@aiwithshervin)</a>
+    <footer class="border-t border-zinc-800 py-12 text-center text-zinc-500 text-sm">
+        <p>Autonomous Pipeline by Shervin AI</p>
+        <div class="flex gap-4 justify-center mt-4">
+            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="hover:text-[#00F2FF]">GitHub</a>
+            <a href="https://x.com/aiwithshervin" target="_blank" class="hover:text-[#00F2FF]">X (@aiwithshervin)</a>
         </div>
     </footer>
 
-    <div id="modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden p-6">
-        <div class="glass p-8 rounded-2xl w-full max-w-md border border-zinc-700">
-            <h3 class="text-xl font-bold mb-4">Clone & Run</h3>
-            <p class="text-zinc-400 text-sm mb-6">Start your journey with our open source starter kit.</p>
-            <code class="block bg-black p-4 rounded text-xs text-[#00FF9D] mb-6">git clone github.com/shervinazimi/ai-starter<br>cd ai-starter && npm install</code>
-            <button onclick="toggleModal(false)" class="w-full py-2 bg-zinc-800 rounded-lg font-medium hover:bg-zinc-700 transition">Close</button>
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-[100] px-6">
+        <div class="bg-zinc-900 border border-zinc-800 p-8 rounded-2xl max-w-md w-full relative">
+            <button onclick="toggleModal(false)" class="absolute top-4 right-4 text-zinc-400 hover:text-white">✕</button>
+            <h3 class="text-xl font-bold mb-4">Quick Start</h3>
+            <p class="text-zinc-400 text-sm mb-6">Clone the pipeline and initialize your first diagnostic agent in minutes.</p>
+            <code class="block bg-black p-4 rounded text-xs font-mono text-[#00F2FF] mb-6 border border-zinc-800">git clone github.com/shervinazimi/ai-agent && cd ai-agent && npm run deploy</code>
+            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="block w-full text-center bg-[#00F2FF] text-black py-3 rounded-lg font-bold">View on GitHub</a>
         </div>
     </div>
 
     <script>
-        function toggleModal(open) {
-            document.getElementById('modal').classList.toggle('hidden', !open);
-        }
-        function toggleFaq(btn) {
-            const content = btn.nextElementSibling;
-            content.classList.toggle('hidden');
-            btn.querySelector('span').textContent = content.classList.contains('hidden') ? '+' : '-';
-        }
-        function copySnippet() {
-            navigator.clipboard.writeText("const agent = new ShervinAI({ model: 'gpt-4o', context: 'web-automation' }); await agent.runWorkflow('https://app.example.com', { task: 'extract-data' });");
-        }
+        function toggleModal(show) { document.getElementById('modal').style.display = show ? 'flex' : 'none'; }
+        function copyCode() { navigator.clipboard.writeText(document.getElementById('code-snippet').innerText); }
+        document.querySelectorAll('.faq-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const answer = btn.nextElementSibling;
+                answer.classList.toggle('hidden');
+                btn.querySelector('span').textContent = answer.classList.contains('hidden') ? '+' : '-';
+            });
+        });
         window.addEventListener('keydown', (e) => { if(e.key === 'Escape') toggleModal(false); });
+        document.getElementById('modal').addEventListener('click', (e) => { if(e.target.id === 'modal') toggleModal(false); });
     </script>
 </body>
 </html>
