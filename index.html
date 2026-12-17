@@ -3,165 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shervin AI | مدیریت هوشمند کافی‌شاپ</title>
+    <title>Shervin AI | هنر قنادی و هوش مصنوعی</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#6366F1',
-                        accent: '#F43F5E',
-                        background: '#F8FAFC',
-                        surface: '#FFFFFF',
-                        text: '#1E293B'
-                    },
-                    fontFamily: {
-                        sans: ['Vazirmatn', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
+        @keyframes reveal { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #0A0A0A; color: #E5E5E5; }
         .animate-float { animation: float 6s ease-in-out infinite; }
         .reveal { opacity: 0; transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(226, 232, 240, 0.8); }
-        .hover-tilt:hover { transform: perspective(1000px) rotateX(5deg) rotateY(-5deg); transition: 0.3s ease; }
+        .revealed { opacity: 1; transform: translateY(0); }
+        .gradient-text { background: linear-gradient(90deg, #00FF9D, #7C3AED); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: transform 0.3s ease, border-color 0.3s ease; }
+        .card-hover:hover { transform: translateY(-10px); border-color: #00FF9D; }
     </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { primary: '#00FF9D', surface: '#171717', accent: '#7C3AED' } } }
+        }
+    </script>
 </head>
-<body class="bg-[#F8FAFC] text-[#1E293B] font-sans overflow-x-hidden">
+<body class="overflow-x-hidden">
 
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-card px-6 py-4 flex justify-between items-center">
-        <div class="flex items-center gap-2 font-black text-2xl tracking-tighter text-primary">
-            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            <span>شروین ای‌آی</span>
+    <nav class="fixed w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <svg width="40" height="40" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#00FF9D" stroke-width="4"/><path d="M50 20v30l25 25" stroke="#7C3AED" stroke-width="6" fill="none"/></svg>
+                <span class="text-2xl font-black tracking-tighter">SHERVIN<span class="text-primary">AI</span></span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#features" class="hover:text-primary transition">قابلیت‌ها</a>
+                <a href="#workflow" class="hover:text-primary transition">فرآیند کاری</a>
+                <a href="#faq" class="hover:text-primary transition">سوالات متداول</a>
+            </div>
+            <button onclick="document.getElementById('modal').classList.remove('hidden')" class="bg-primary text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition">شروع کنید</button>
         </div>
-        <div class="hidden md:flex gap-8 font-medium text-sm">
-            <a href="#features" class="hover:text-primary transition">ویژگی‌ها</a>
-            <a href="#workflow" class="hover:text-primary transition">فرآیند کاری</a>
-            <a href="#faq" class="hover:text-primary transition">سوالات متداول</a>
-        </div>
-        <button onclick="toggleModal()" class="bg-primary text-white px-6 py-2 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-105 transition">شروع همکاری</button>
     </nav>
 
-    <!-- Hero -->
-    <header class="pt-32 pb-20 px-6 container mx-auto grid lg:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6">
-            <span class="bg-primary/10 text-primary px-4 py-1 rounded-full text-sm font-bold">تحول در مدیریت کافی‌شاپ با هوش مصنوعی شروین</span>
-            <h1 class="text-5xl md:text-7xl font-black leading-tight">تجربه قهوه هوشمند، <span class="text-primary">دقیق</span> و مشتری‌مدار</h1>
-            <p class="text-xl text-slate-600">شروین ای‌آی با بهینه‌سازی فرآیندهای سفارش، مدیریت انبار و تحلیل رفتار مشتری، کافی‌شاپ شما را به سطح جدیدی از کارایی می‌رساند.</p>
-            <div class="flex gap-4">
-                <button onclick="toggleModal()" class="bg-primary text-white px-8 py-4 rounded-xl font-bold hover:bg-indigo-700 transition">Explore Shervin AI</button>
-                <button class="border border-slate-300 px-8 py-4 rounded-xl font-bold hover:bg-slate-100 transition">Deploy Your AI Agent</button>
-            </div>
+    <header class="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+        <span class="inline-block px-4 py-1 rounded-full bg-accent/20 text-accent text-sm mb-6 w-fit">تکنولوژی هوش مصنوعی شیرین</span>
+        <h1 class="text-5xl md:text-8xl font-black mb-8 leading-tight">تجربه ای متفاوت از دنیای <span class="gradient-text">شیرینی با هوش مصنوعی</span></h1>
+        <p class="text-xl text-gray-400 max-w-2xl mb-10">شروین آزیمی با ترکیب هنر قنادی و هوش مصنوعی، طعم هایی فراتر از انتظار خلق می کند. هوشمندانه انتخاب کنید، هوشمندانه لذت ببرید.</p>
+        <div class="flex gap-4">
+            <button class="bg-primary text-black px-8 py-4 rounded-xl font-bold hover:bg-white transition">Explore Shervin AI</button>
+            <button class="border border-white/20 px-8 py-4 rounded-xl hover:bg-surface transition">مشاهده منو هوشمند</button>
         </div>
-        <div class="glass-card p-8 rounded-3xl animate-float shadow-2xl border-none">
-            <div class="bg-slate-900 rounded-xl p-6 text-white text-sm font-mono overflow-hidden">
-                <p class="text-accent">>> ANALYZING REAL-TIME DATA...</p>
-                <p class="text-green-400 my-4">یک داشبورد زنده که در لحظه تحلیل می‌کند کدام محصولات در کدام ساعات روز بیشترین تقاضا را دارند</p>
-                <div class="space-y-2 opacity-50">
-                    <p>Latte: 14:00 - High Demand</p>
-                    <p>Espresso: 09:00 - Stable</p>
-                </div>
-            </div>
+        <div class="mt-20 p-8 bg-surface rounded-3xl border border-white/10 animate-float">
+            <p class="text-primary font-mono text-lg">💡 شبیه‌ساز هوشمند:</p>
+            <p class="text-xl">"یک شبیه ساز هوشمند که ذائقه شما را تحلیل کرده و بهترین شیرینی متناسب با مود لحظه ای شما را پیشنهاد می دهد."</p>
         </div>
     </header>
 
-    <!-- Features -->
-    <section id="features" class="py-20 px-6 container mx-auto">
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="reveal p-8 bg-white rounded-3xl shadow-sm hover-tilt">
-                <h3 class="text-xl font-bold mb-4">پیش‌بینی دقیق تقاضا</h3>
-                <p class="text-slate-600 mb-6">استفاده از الگوریتم‌های یادگیری ماشین برای کاهش ضایعات مواد اولیه و بهینه‌سازی موجودی.</p>
-                <span class="text-4xl font-black text-primary">۳۰٪ کاهش ضایعات</span>
-            </div>
-            <div class="reveal p-8 bg-white rounded-3xl shadow-sm hover-tilt">
-                <h3 class="text-xl font-bold mb-4">دستیار هوشمند مشتریان</h3>
-                <p class="text-slate-600 mb-6">پاسخگویی آنی به سوالات و ثبت سفارش‌های شخصی‌سازی شده از طریق عامل‌های هوشمند.</p>
-                <span class="text-4xl font-black text-primary">۹۹٪ رضایت مشتری</span>
-            </div>
-            <div class="reveal p-8 bg-white rounded-3xl shadow-sm hover-tilt">
-                <h3 class="text-xl font-bold mb-4">تحلیل هوشمند عملکرد</h3>
-                <p class="text-slate-600 mb-6">گزارش‌های جامع از ساعات اوج ترافیک و پرفروش‌ترین آیتم‌های منو به صورت لحظه‌ای.</p>
-                <span class="text-4xl font-black text-primary">۲ برابر سرعت</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Workflow -->
-    <section id="workflow" class="py-20 bg-slate-900 text-white">
-        <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-black mb-16 text-center">مسیر هوشمندسازی شما</h2>
-            <div class="grid md:grid-cols-3 gap-12">
-                <div class="reveal space-y-4">
-                    <span class="text-6xl font-black text-white/10">۰۱</span>
-                    <h3 class="text-2xl font-bold">یکپارچه‌سازی سیستم</h3>
-                    <p class="text-slate-400">اتصال سریع زیرساخت‌های فروشگاهی شما به پلتفرم هوشمند شروین.</p>
+    <section id="features" class="py-24 px-6 bg-[#0F0F0F]">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16 text-center">ویژگی‌های هوشمند</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Cards -->
+                <div class="p-8 bg-surface rounded-2xl border border-white/5 card-hover reveal">
+                    <h3 class="text-2xl font-bold mb-4">تحلیل ذائقه با هوش مصنوعی</h3>
+                    <p class="text-gray-400 mb-6">الگوریتم های پیشرفته شروین ای آی، ترجیحات غذایی شما را یاد می گیرند تا همیشه بهترین انتخاب را داشته باشید.</p>
+                    <span class="text-primary font-black text-xl">۹۸٪ رضایت کاربران</span>
                 </div>
-                <div class="reveal space-y-4">
-                    <span class="text-6xl font-black text-white/10">۰۲</span>
-                    <h3 class="text-2xl font-bold">آموزش مدل‌های هوشمند</h3>
-                    <p class="text-slate-400">شخصی‌سازی الگوریتم‌ها بر اساس منو، عادات خرید مشتریان و سبک خاص کافی‌شاپ شما.</p>
+                <div class="p-8 bg-surface rounded-2xl border border-white/5 card-hover reveal">
+                    <h3 class="text-2xl font-bold mb-4">طراحی طعم های اختصاصی</h3>
+                    <p class="text-gray-400 mb-6">ترکیبات جدیدی که توسط مدل های مولد ساخته شده و با دقت آزمایشگاهی توسط قنادان ما به واقعیت تبدیل می شوند.</p>
+                    <span class="text-primary font-black text-xl">۵۰+ ترکیب اختصاصی</span>
                 </div>
-                <div class="reveal space-y-4">
-                    <span class="text-6xl font-black text-white/10">۰۳</span>
-                    <h3 class="text-2xl font-bold">بهره‌برداری و بهینه‌سازی</h3>
-                    <p class="text-slate-400">فعال‌سازی دستیاران خودکار و مشاهده افزایش سودآوری و کارایی عملیاتی.</p>
+                <div class="p-8 bg-surface rounded-2xl border border-white/5 card-hover reveal">
+                    <h3 class="text-2xl font-bold mb-4">زنجیره تامین هوشمند</h3>
+                    <p class="text-gray-400 mb-6">تضمین تازگی محصولات با استفاده از مدل های پیش بینی تقاضا و کاهش پسماند مواد اولیه.</p>
+                    <span class="text-primary font-black text-xl">۱۰۰٪ تازه</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="py-20 px-6 container mx-auto max-w-3xl">
-        <h2 class="text-4xl font-black mb-12 text-center">سوالات متداول</h2>
-        <div class="space-y-4">
-            <details class="bg-white p-6 rounded-2xl shadow-sm cursor-pointer">
-                <summary class="font-bold text-lg">آیا پیاده‌سازی این سیستم پیچیده است؟</summary>
-                <p class="mt-4 text-slate-600">خیر، سیستم ما به گونه‌ای طراحی شده که با ساده‌ترین زیرساخت‌ها سازگار است و نصب آن در کوتاه‌ترین زمان انجام می‌شود.</p>
-            </details>
-            <details class="bg-white p-6 rounded-2xl shadow-sm cursor-pointer">
-                <summary class="font-bold text-lg">امنیت داده‌های مشتریان چگونه تامین می‌شود؟</summary>
-                <p class="mt-4 text-slate-600">تمام داده‌ها در بستر شروین ای‌آی با استانداردهای رمزنگاری سطح بالا محافظت می‌شوند و حریم خصوصی اولویت اول ماست.</p>
-            </details>
+    <section id="workflow" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-bold mb-16">فرآیند کاری</h2>
+            <div class="space-y-12">
+                <div class="flex gap-8 reveal">
+                    <div class="text-6xl font-black text-white/10">01</div>
+                    <div><h4 class="text-2xl font-bold">تحلیل پروفایل کاربری</h4><p class="text-gray-400">پلتفرم ما با پرسش های هوشمند، سلیقه و حساسیت های غذایی شما را درک می کند.</p></div>
+                </div>
+                <div class="flex gap-8 reveal">
+                    <div class="text-6xl font-black text-white/10">02</div>
+                    <div><h4 class="text-2xl font-bold">پیشنهاد اختصاصی</h4><p class="text-gray-400">هوش مصنوعی شروین بهترین آیتم ها را متناسب با فصل و مود شما پیشنهاد می دهد.</p></div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-12 border-t border-slate-200 text-center">
-        <p class="font-bold text-lg mb-4">Autonomous Pipeline by Shervin AI</p>
-        <div class="flex justify-center gap-6">
-            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="text-slate-500 hover:text-primary">GitHub</a>
-            <a href="https://x.com/aiwithshervin" target="_blank" class="text-slate-500 hover:text-primary">X (@aiwithshervin)</a>
+    <footer class="py-12 border-t border-white/10 text-center text-gray-500">
+        <p>Autonomous Pipeline by Shervin AI</p>
+        <div class="flex justify-center gap-6 mt-4">
+            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank">GitHub</a>
+            <a href="https://x.com/aiwithshervin" target="_blank">X (@aiwithshervin)</a>
         </div>
     </footer>
 
     <!-- Modal -->
-    <div id="modal" class="fixed inset-0 bg-black/50 backdrop-blur z-[100] hidden items-center justify-center p-6">
-        <div class="bg-white p-8 rounded-3xl max-w-md w-full relative">
-            <h2 class="text-2xl font-black mb-4">شروع همکاری</h2>
-            <p class="mb-6">اطلاعات خود را وارد کنید تا تیم فنی با شما تماس بگیرد.</p>
-            <input type="text" placeholder="نام کافی‌شاپ" class="w-full p-3 mb-4 border rounded-xl">
-            <button onclick="toggleModal()" class="w-full bg-primary text-white py-3 rounded-xl font-bold">ارسال درخواست</button>
+    <div id="modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center p-6 z-[100]">
+        <div class="bg-surface p-8 rounded-3xl max-w-md w-full border border-primary">
+            <h3 class="text-2xl font-bold mb-4">شروع همکاری</h3>
+            <p class="mb-6">دنیای شیرینی‌های هوشمند در انتظار شماست. با ما در تماس باشید.</p>
+            <button onclick="document.getElementById('modal').classList.add('hidden')" class="w-full bg-primary text-black py-3 rounded-xl font-bold">بستن</button>
         </div>
     </div>
 
     <script>
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-        function toggleModal() {
-            document.getElementById('modal').classList.toggle('hidden');
-            document.getElementById('modal').classList.toggle('flex');
-        }
     </script>
 </body>
 </html>
