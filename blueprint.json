@@ -2,66 +2,66 @@
   "brandName": "Shervin AI",
   "direction": "rtl",
   "theme": {
-    "mode": "dark",
-    "style": "Modern dark mode with subtle neon accents and cinematic motion graphics",
-    "backgroundColor": "#0A0A0A",
-    "surfaceColor": "#171717",
-    "textColor": "#E5E5E5",
-    "primaryColor": "#00FF9D",
-    "accentColor": "#7C3AED",
-    "animationPlan": "Staggered scroll-reveal fade-up for content, persistent gradient shimmer on headings, and micro-hover tilt effects on service cards.",
-    "layoutConcept": "Grid-based modular layout with asymmetric spacing, emphasizing high-fidelity visual storytelling."
+    "mode": "light",
+    "style": "Minimalist, Bold Typography, High-Contrast Editorial",
+    "backgroundColor": "#FFFFFF",
+    "surfaceColor": "#F8FAFC",
+    "textColor": "#0F172A",
+    "primaryColor": "#000000",
+    "accentColor": "#FF3E00",
+    "animationPlan": "Staggered fade-in, smooth parallax on imagery, and micro-interactions on product hover",
+    "layoutConcept": "Grid-based modular catalog with expansive white space and large, bold headlines"
   },
   "hero": {
-    "badge": "تکنولوژی هوش مصنوعی شیرین",
-    "headline": "تجربه ای متفاوت از دنیای شیرینی با هوش مصنوعی",
-    "subheadline": "شروین آزیمی با ترکیب هنر قنادی و هوش مصنوعی، طعم هایی فراتر از انتظار خلق می کند. هوشمندانه انتخاب کنید، هوشمندانه لذت ببرید.",
-    "primaryCta": "Explore Shervin AI",
-    "secondaryCta": "مشاهده منو هوشمند",
-    "showcaseContent": "یک شبیه ساز هوشمند که ذائقه شما را تحلیل کرده و بهترین شیرینی متناسب با مود لحظه ای شما را پیشنهاد می دهد."
+    "badge": "تکنولوژی در خدمت سلامت",
+    "headline": "تجربه خرید ورزشی هوشمند با Shervin AI",
+    "subheadline": "ترکیبی از دقت هوش مصنوعی و کیفیت برتر تجهیزات ورزشی برای ارتقای عملکرد شما توسط شروین عظیمی.",
+    "primaryCta": "مشاهده محصولات",
+    "secondaryCta": "درباره ما",
+    "showcaseContent": "نمایشگر هوشمند انتخاب کفش و تجهیزات بر اساس آناتومی بدن کاربر"
   },
   "features": [
     {
-      "title": "تحلیل ذائقه با هوش مصنوعی",
-      "description": "الگوریتم های پیشرفته شروین ای آی، ترجیحات غذایی شما را یاد می گیرند تا همیشه بهترین انتخاب را داشته باشید.",
-      "metric": "۹۸٪ رضایت کاربران"
+      "title": "انتخاب هوشمند",
+      "description": "استفاده از الگوریتم‌های پیشرفته برای پیشنهاد دقیق‌ترین تجهیزات بر اساس سطح فعالیت شما.",
+      "metric": "۹۹٪ دقت در پیشنهاد"
     },
     {
-      "title": "طراحی طعم های اختصاصی",
-      "description": "ترکیبات جدیدی که توسط مدل های مولد ساخته شده و با دقت آزمایشگاهی توسط قنادان ما به واقعیت تبدیل می شوند.",
-      "metric": "۵۰+ ترکیب اختصاصی"
+      "title": "تحلیل عملکرد",
+      "description": "اتصال به پلتفرم‌های ورزشی جهت بررسی کارایی تجهیزات در طول تمرین.",
+      "metric": "رصد ۲۴/۷ داده"
     },
     {
-      "title": "زنجیره تامین هوشمند",
-      "description": "تضمین تازگی محصولات با استفاده از مدل های پیش بینی تقاضا و کاهش پسماند مواد اولیه.",
-      "metric": "۱۰۰٪ تازه"
+      "title": "اصالت کالا",
+      "description": "تضمین اصالت و کیفیت برتر تمامی برندهای موجود در فروشگاه.",
+      "metric": "۱۰۰٪ گارانتی اصالت"
     }
   ],
   "workflowSteps": [
     {
-      "stepNumber": "01",
-      "title": "تحلیل پروفایل کاربری",
-      "detail": "پلتفرم ما با پرسش های هوشمند، سلیقه و حساسیت های غذایی شما را درک می کند."
+      "stepNumber": "۰۱",
+      "title": "آنالیز نیازها",
+      "detail": "هوش مصنوعی شروین علایق و نیازهای ورزشی شما را تحلیل می‌کند."
     },
     {
-      "stepNumber": "02",
+      "stepNumber": "۰۲",
       "title": "پیشنهاد اختصاصی",
-      "detail": "هوش مصنوعی شروین بهترین آیتم ها را متناسب با فصل و مود شما پیشنهاد می دهد."
+      "detail": "لیستی از بهترین تجهیزات که با استایل شما همخوانی دارد ارائه می‌شود."
     },
     {
-      "stepNumber": "03",
-      "title": "سفارش و تحویل هوشمند",
-      "detail": "فرآیند تولید و ارسال با ردیابی دقیق و کنترل کیفیت توسط سیستم نظارت هوشمند انجام می شود."
+      "stepNumber": "۰۳",
+      "title": "تحویل سریع",
+      "detail": "سفارش شما با بسته‌بندی ایمن و سریع در محل تحویل داده می‌شود."
     }
   ],
   "faq": [
     {
-      "question": "آیا هوش مصنوعی واقعاً طعم ها را طراحی می کند؟",
-      "answer": "بله، شروین ای آی با بررسی دیتای تاریخی ذائقه جهانی و ترکیب های شیمیایی طعم ها، دستورالعمل های جدیدی پیشنهاد می دهد."
+      "question": "چگونه هوش مصنوعی به خرید من کمک می‌کند؟",
+      "answer": "الگوریتم ما با بررسی ویژگی‌های فیزیکی و سطح فعالیت، مناسب‌ترین تجهیزات را به شما معرفی می‌کند تا از آسیب جلوگیری و عملکرد بهبود یابد."
     },
     {
-      "question": "چگونه می توانم به شروین آزیمی دسترسی داشته باشم؟",
-      "answer": "شما می توانید آخرین پروژه های ما را در گیت‌هاب و یا بحث های تخصصی ما را در اکانت توییتر دنبال کنید."
+      "question": "آیا محصولات ضمانت بازگشت دارند؟",
+      "answer": "بله، در صورت عدم تطابق محصول با مشخصات ارائه شده توسط سیستم، امکان مرجوعی کامل وجود دارد."
     }
   ]
 }

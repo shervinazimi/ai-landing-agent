@@ -3,121 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shervin AI | هنر قنادی و هوش مصنوعی</title>
+    <title>Shervin AI | تجهیزات ورزشی هوشمند</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
     <style>
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-        @keyframes shimmer { 0% { background-position: -1000px 0; } 100% { background-position: 1000px 0; } }
-        @keyframes reveal { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        
-        body { font-family: 'Vazirmatn', sans-serif; background-color: #0A0A0A; color: #E5E5E5; }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        .reveal { opacity: 0; transition: all 0.8s ease-out; }
-        .revealed { opacity: 1; transform: translateY(0); }
-        .gradient-text { background: linear-gradient(90deg, #00FF9D, #7C3AED); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .card-hover { transition: transform 0.3s ease, border-color 0.3s ease; }
-        .card-hover:hover { transform: translateY(-10px); border-color: #00FF9D; }
+        body { font-family: 'Vazirmatn', sans-serif; background-color: #FFFFFF; color: #0F172A; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        .floating { animation: float 6s ease-in-out infinite; }
+        .accent-border { border-right: 4px solid #FF3E00; }
+        .glass-card { background: rgba(248, 250, 252, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.05); }
     </style>
-    <script>
-        tailwind.config = {
-            theme: { extend: { colors: { primary: '#00FF9D', surface: '#171717', accent: '#7C3AED' } } }
-        }
-    </script>
 </head>
 <body class="overflow-x-hidden">
 
-    <nav class="fixed w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-md border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <svg width="40" height="40" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#00FF9D" stroke-width="4"/><path d="M50 20v30l25 25" stroke="#7C3AED" stroke-width="6" fill="none"/></svg>
-                <span class="text-2xl font-black tracking-tighter">SHERVIN<span class="text-primary">AI</span></span>
-            </div>
-            <div class="hidden md:flex gap-8 text-sm font-medium">
-                <a href="#features" class="hover:text-primary transition">قابلیت‌ها</a>
-                <a href="#workflow" class="hover:text-primary transition">فرآیند کاری</a>
-                <a href="#faq" class="hover:text-primary transition">سوالات متداول</a>
-            </div>
-            <button onclick="document.getElementById('modal').classList.remove('hidden')" class="bg-primary text-black px-6 py-2 rounded-full font-bold hover:scale-105 transition">شروع کنید</button>
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 p-6 flex justify-between items-center bg-white/80 backdrop-blur-md">
+        <div class="flex items-center gap-2 font-black text-2xl tracking-tighter">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FF3E00" stroke-width="3"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <span>Shervin AI</span>
         </div>
+        <div class="hidden md:flex gap-8 font-medium">
+            <a href="#features" class="hover:text-[#FF3E00] transition">ویژگی‌ها</a>
+            <a href="#workflow" class="hover:text-[#FF3E00] transition">فرآیند</a>
+            <a href="#faq" class="hover:text-[#FF3E00] transition">سوالات</a>
+        </div>
+        <button onclick="toggleModal()" class="bg-[#000000] text-white px-6 py-2 rounded-full font-bold hover:bg-[#FF3E00] transition-all">شروع هوشمند</button>
     </nav>
 
-    <header class="pt-32 pb-20 px-6 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
-        <span class="inline-block px-4 py-1 rounded-full bg-accent/20 text-accent text-sm mb-6 w-fit">تکنولوژی هوش مصنوعی شیرین</span>
-        <h1 class="text-5xl md:text-8xl font-black mb-8 leading-tight">تجربه ای متفاوت از دنیای <span class="gradient-text">شیرینی با هوش مصنوعی</span></h1>
-        <p class="text-xl text-gray-400 max-w-2xl mb-10">شروین آزیمی با ترکیب هنر قنادی و هوش مصنوعی، طعم هایی فراتر از انتظار خلق می کند. هوشمندانه انتخاب کنید، هوشمندانه لذت ببرید.</p>
-        <div class="flex gap-4">
-            <button class="bg-primary text-black px-8 py-4 rounded-xl font-bold hover:bg-white transition">Explore Shervin AI</button>
-            <button class="border border-white/20 px-8 py-4 rounded-xl hover:bg-surface transition">مشاهده منو هوشمند</button>
-        </div>
-        <div class="mt-20 p-8 bg-surface rounded-3xl border border-white/10 animate-float">
-            <p class="text-primary font-mono text-lg">💡 شبیه‌ساز هوشمند:</p>
-            <p class="text-xl">"یک شبیه ساز هوشمند که ذائقه شما را تحلیل کرده و بهترین شیرینی متناسب با مود لحظه ای شما را پیشنهاد می دهد."</p>
+    <!-- Hero -->
+    <header class="min-h-screen flex items-center pt-20 px-6 container mx-auto">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <span class="bg-[#F8FAFC] text-[#FF3E00] px-4 py-1 rounded-full text-sm font-bold border border-[#FF3E00]/20">تکنولوژی در خدمت سلامت</span>
+                <h1 class="text-6xl lg:text-8xl font-black leading-tight mt-6 mb-8">تجربه خرید ورزشی هوشمند با Shervin AI</h1>
+                <p class="text-xl text-slate-600 mb-8 leading-relaxed">ترکیبی از دقت هوش مصنوعی و کیفیت برتر تجهیزات ورزشی برای ارتقای عملکرد شما توسط شروین عظیمی.</p>
+                <div class="flex gap-4">
+                    <button class="bg-[#FF3E00] text-white px-8 py-4 rounded-xl font-bold text-lg hover:scale-105 transition-transform">مشاهده محصولات</button>
+                    <button class="border-2 border-black px-8 py-4 rounded-xl font-bold text-lg hover:bg-black hover:text-white transition-all">درباره ما</button>
+                </div>
+            </div>
+            <div class="reveal floating bg-[#F8FAFC] p-12 rounded-[3rem] border border-slate-200">
+                <div class="text-center font-bold text-slate-400 mb-4">هوش مصنوعی در حال تحلیل...</div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl">
+                    <div class="h-64 w-full bg-slate-100 rounded-xl mb-4 flex items-center justify-center border-2 border-dashed border-slate-300">نمایشگر هوشمند انتخاب کفش و تجهیزات</div>
+                    <div class="flex gap-2">
+                        <div class="h-2 w-full bg-[#FF3E00] rounded-full"></div>
+                        <div class="h-2 w-full bg-slate-200 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </header>
 
-    <section id="features" class="py-24 px-6 bg-[#0F0F0F]">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16 text-center">ویژگی‌های هوشمند</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Cards -->
-                <div class="p-8 bg-surface rounded-2xl border border-white/5 card-hover reveal">
-                    <h3 class="text-2xl font-bold mb-4">تحلیل ذائقه با هوش مصنوعی</h3>
-                    <p class="text-gray-400 mb-6">الگوریتم های پیشرفته شروین ای آی، ترجیحات غذایی شما را یاد می گیرند تا همیشه بهترین انتخاب را داشته باشید.</p>
-                    <span class="text-primary font-black text-xl">۹۸٪ رضایت کاربران</span>
+    <!-- Features -->
+    <section id="features" class="py-24 bg-[#F8FAFC]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-black mb-16 text-center">چرا شروین AI؟</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow reveal">
+                    <div class="text-[#FF3E00] font-black text-4xl mb-4">۹۹٪</div>
+                    <h3 class="text-2xl font-bold mb-4">انتخاب هوشمند</h3>
+                    <p class="text-slate-600">استفاده از الگوریتم‌های پیشرفته برای پیشنهاد دقیق‌ترین تجهیزات بر اساس سطح فعالیت شما.</p>
                 </div>
-                <div class="p-8 bg-surface rounded-2xl border border-white/5 card-hover reveal">
-                    <h3 class="text-2xl font-bold mb-4">طراحی طعم های اختصاصی</h3>
-                    <p class="text-gray-400 mb-6">ترکیبات جدیدی که توسط مدل های مولد ساخته شده و با دقت آزمایشگاهی توسط قنادان ما به واقعیت تبدیل می شوند.</p>
-                    <span class="text-primary font-black text-xl">۵۰+ ترکیب اختصاصی</span>
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow reveal">
+                    <div class="text-[#FF3E00] font-black text-4xl mb-4">۲۴/۷</div>
+                    <h3 class="text-2xl font-bold mb-4">تحلیل عملکرد</h3>
+                    <p class="text-slate-600">اتصال به پلتفرم‌های ورزشی جهت بررسی کارایی تجهیزات در طول تمرین.</p>
                 </div>
-                <div class="p-8 bg-surface rounded-2xl border border-white/5 card-hover reveal">
-                    <h3 class="text-2xl font-bold mb-4">زنجیره تامین هوشمند</h3>
-                    <p class="text-gray-400 mb-6">تضمین تازگی محصولات با استفاده از مدل های پیش بینی تقاضا و کاهش پسماند مواد اولیه.</p>
-                    <span class="text-primary font-black text-xl">۱۰۰٪ تازه</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="workflow" class="py-24 px-6">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="text-4xl font-bold mb-16">فرآیند کاری</h2>
-            <div class="space-y-12">
-                <div class="flex gap-8 reveal">
-                    <div class="text-6xl font-black text-white/10">01</div>
-                    <div><h4 class="text-2xl font-bold">تحلیل پروفایل کاربری</h4><p class="text-gray-400">پلتفرم ما با پرسش های هوشمند، سلیقه و حساسیت های غذایی شما را درک می کند.</p></div>
-                </div>
-                <div class="flex gap-8 reveal">
-                    <div class="text-6xl font-black text-white/10">02</div>
-                    <div><h4 class="text-2xl font-bold">پیشنهاد اختصاصی</h4><p class="text-gray-400">هوش مصنوعی شروین بهترین آیتم ها را متناسب با فصل و مود شما پیشنهاد می دهد.</p></div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-shadow reveal">
+                    <div class="text-[#FF3E00] font-black text-4xl mb-4">۱۰۰٪</div>
+                    <h3 class="text-2xl font-bold mb-4">اصالت کالا</h3>
+                    <p class="text-slate-600">تضمین اصالت و کیفیت برتر تمامی برندهای موجود در فروشگاه.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="py-12 border-t border-white/10 text-center text-gray-500">
-        <p>Autonomous Pipeline by Shervin AI</p>
-        <div class="flex justify-center gap-6 mt-4">
-            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank">GitHub</a>
-            <a href="https://x.com/aiwithshervin" target="_blank">X (@aiwithshervin)</a>
+    <!-- FAQ -->
+    <section id="faq" class="py-24 container mx-auto px-6">
+        <h2 class="text-4xl font-black mb-12">سوالات متداول</h2>
+        <div class="max-w-3xl space-y-4">
+            <div class="border-b border-slate-200 py-6 reveal cursor-pointer" onclick="this.classList.toggle('active-faq')">
+                <div class="font-bold text-xl mb-2">چگونه هوش مصنوعی به خرید من کمک می‌کند؟</div>
+                <p class="text-slate-600">الگوریتم ما با بررسی ویژگی‌های فیزیکی و سطح فعالیت، مناسب‌ترین تجهیزات را به شما معرفی می‌کند.</p>
+            </div>
+            <div class="border-b border-slate-200 py-6 reveal cursor-pointer">
+                <div class="font-bold text-xl mb-2">آیا محصولات ضمانت بازگشت دارند؟</div>
+                <p class="text-slate-600">بله، در صورت عدم تطابق محصول با مشخصات ارائه شده توسط سیستم، امکان مرجوعی کامل وجود دارد.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-100 text-center">
+        <p class="font-bold text-lg mb-4">Autonomous Pipeline by Shervin AI</p>
+        <div class="flex justify-center gap-6">
+            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="hover:text-[#FF3E00]">GitHub</a>
+            <a href="https://x.com/aiwithshervin" target="_blank" class="hover:text-[#FF3E00]">@aiwithshervin</a>
         </div>
     </footer>
 
     <!-- Modal -->
-    <div id="modal" class="fixed inset-0 bg-black/80 hidden flex items-center justify-center p-6 z-[100]">
-        <div class="bg-surface p-8 rounded-3xl max-w-md w-full border border-primary">
-            <h3 class="text-2xl font-bold mb-4">شروع همکاری</h3>
-            <p class="mb-6">دنیای شیرینی‌های هوشمند در انتظار شماست. با ما در تماس باشید.</p>
-            <button onclick="document.getElementById('modal').classList.add('hidden')" class="w-full bg-primary text-black py-3 rounded-xl font-bold">بستن</button>
+    <div id="modal" class="fixed inset-0 bg-black/50 z-[100] hidden items-center justify-center backdrop-blur-sm p-6" onclick="toggleModal()">
+        <div class="bg-white p-12 rounded-3xl max-w-lg w-full relative" onclick="event.stopPropagation()">
+            <h2 class="text-3xl font-black mb-6">شروع سریع با Shervin AI</h2>
+            <input type="email" placeholder="ایمیل خود را وارد کنید" class="w-full p-4 border border-slate-200 rounded-xl mb-4">
+            <button class="w-full bg-[#FF3E00] text-white py-4 rounded-xl font-bold">ثبت نام اولیه</button>
         </div>
     </div>
 
     <script>
+        // Reveal on scroll
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('revealed'); });
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
         }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        function toggleModal() {
+            const m = document.getElementById('modal');
+            m.classList.toggle('hidden');
+            m.classList.toggle('flex');
+        }
     </script>
 </body>
 </html>
