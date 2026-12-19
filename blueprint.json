@@ -2,66 +2,66 @@
   "brandName": "Shervin AI",
   "direction": "rtl",
   "theme": {
-    "mode": "light",
-    "style": "Minimalist, Bold Typography, High-Contrast Editorial",
-    "backgroundColor": "#FFFFFF",
-    "surfaceColor": "#F8FAFC",
-    "textColor": "#0F172A",
-    "primaryColor": "#000000",
-    "accentColor": "#FF3E00",
-    "animationPlan": "Staggered fade-in, smooth parallax on imagery, and micro-interactions on product hover",
-    "layoutConcept": "Grid-based modular catalog with expansive white space and large, bold headlines"
+    "mode": "dark",
+    "style": "Technical, high-contrast, futuristic ophthalmology interface with subtle cyan and deep violet neon accents",
+    "backgroundColor": "#050505",
+    "surfaceColor": "#0F0F12",
+    "textColor": "#E2E8F0",
+    "primaryColor": "#00F2FF",
+    "accentColor": "#8B5CF6",
+    "animationPlan": "Floating 3D lens geometry in hero section, scroll-triggered fade-up for feature blocks, and glowing hover states on diagnostic cards",
+    "layoutConcept": "Modular grid-based dashboard layout, prioritizing deep visual clarity for medical equipment data"
   },
   "hero": {
-    "badge": "تکنولوژی در خدمت سلامت",
-    "headline": "تجربه خرید ورزشی هوشمند با Shervin AI",
-    "subheadline": "ترکیبی از دقت هوش مصنوعی و کیفیت برتر تجهیزات ورزشی برای ارتقای عملکرد شما توسط شروین عظیمی.",
-    "primaryCta": "مشاهده محصولات",
-    "secondaryCta": "درباره ما",
-    "showcaseContent": "نمایشگر هوشمند انتخاب کفش و تجهیزات بر اساس آناتومی بدن کاربر"
+    "badge": "نوآوری در تجهیزات اپتومتری",
+    "headline": "دقت فراتر از تصور؛ هوش مصنوعی در خدمت چشم‌پزشکی",
+    "subheadline": "تلفیق لنزهای هوشمند و تحلیل‌های مبتنی بر هوش مصنوعی برای تشخیص‌های دقیق‌تر، سریع‌تر و بهینه‌تر.",
+    "primaryCta": "Explore Shervin AI",
+    "secondaryCta": "مشاهده پروژه در GitHub",
+    "showcaseContent": "یک شبیه‌ساز زنده از تحلیل لنز با نمایشگر تغییرات نوری و تشخیص آنومالی به صورت لحظه‌ای با افکت نئونی"
   },
   "features": [
     {
-      "title": "انتخاب هوشمند",
-      "description": "استفاده از الگوریتم‌های پیشرفته برای پیشنهاد دقیق‌ترین تجهیزات بر اساس سطح فعالیت شما.",
-      "metric": "۹۹٪ دقت در پیشنهاد"
+      "title": "تحلیل آنی لنز",
+      "description": "استفاده از الگوریتم‌های بینایی ماشین برای اسکن و تحلیل عیوب لنز در کسری از ثانیه.",
+      "metric": "99.9% دقت"
     },
     {
-      "title": "تحلیل عملکرد",
-      "description": "اتصال به پلتفرم‌های ورزشی جهت بررسی کارایی تجهیزات در طول تمرین.",
-      "metric": "رصد ۲۴/۷ داده"
+      "title": "تجهیزات هوشمند اپتومتری",
+      "description": "یکپارچه‌سازی سخت‌افزارهای مدرن با مدل‌های یادگیری عمیق جهت خودکارسازی پروسه معاینه.",
+      "metric": "کاهش 40% زمان معاینه"
     },
     {
-      "title": "اصالت کالا",
-      "description": "تضمین اصالت و کیفیت برتر تمامی برندهای موجود در فروشگاه.",
-      "metric": "۱۰۰٪ گارانتی اصالت"
+      "title": "پیش‌بینی داده‌محور",
+      "description": "پیش‌بینی نیازهای بینایی بیمار با تحلیل دقیق داده‌های دریافتی از لنزهای هوشمند.",
+      "metric": "دقت پیش‌بینی پیشرو"
     }
   ],
   "workflowSteps": [
     {
-      "stepNumber": "۰۱",
-      "title": "آنالیز نیازها",
-      "detail": "هوش مصنوعی شروین علایق و نیازهای ورزشی شما را تحلیل می‌کند."
+      "stepNumber": "01",
+      "title": "ورودی داده‌های اپتیک",
+      "detail": "دریافت سیگنال‌های تصویری از طریق لنز و تجهیزات متصل به Shervin AI."
     },
     {
-      "stepNumber": "۰۲",
-      "title": "پیشنهاد اختصاصی",
-      "detail": "لیستی از بهترین تجهیزات که با استایل شما همخوانی دارد ارائه می‌شود."
+      "stepNumber": "02",
+      "title": "پردازش هوشمند",
+      "detail": "تحلیل آنی داده‌ها توسط مدل‌های اختصاصی هوش مصنوعی شروین عظیمی."
     },
     {
-      "stepNumber": "۰۳",
-      "title": "تحویل سریع",
-      "detail": "سفارش شما با بسته‌بندی ایمن و سریع در محل تحویل داده می‌شود."
+      "stepNumber": "03",
+      "title": "خروجی کلینیکی",
+      "detail": "ارائه گزارش دقیق، پیشنهاد لنز مناسب و تشخیص‌های احتمالی برای پزشک."
     }
   ],
   "faq": [
     {
-      "question": "چگونه هوش مصنوعی به خرید من کمک می‌کند؟",
-      "answer": "الگوریتم ما با بررسی ویژگی‌های فیزیکی و سطح فعالیت، مناسب‌ترین تجهیزات را به شما معرفی می‌کند تا از آسیب جلوگیری و عملکرد بهبود یابد."
+      "question": "آیا هوش مصنوعی Shervin AI با تجهیزات فعلی مطب سازگار است؟",
+      "answer": "بله، سیستم ما به گونه‌ای طراحی شده که با اکثر تجهیزات استاندارد چشم‌پزشکی از طریق درگاه‌های انتقال داده متصل شود."
     },
     {
-      "question": "آیا محصولات ضمانت بازگشت دارند؟",
-      "answer": "بله، در صورت عدم تطابق محصول با مشخصات ارائه شده توسط سیستم، امکان مرجوعی کامل وجود دارد."
+      "question": "چگونه می‌توانم به کدهای منبع دسترسی داشته باشم؟",
+      "answer": "می‌توانید از طریق صفحه گیت‌هاب رسمی ما به پروژه‌های اپن‌سورس و مستندات فنی دسترسی پیدا کنید."
     }
   ]
 }
