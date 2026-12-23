@@ -66,6 +66,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           SITE_TOPIC: ${{ github.event.client_payload.topic || github.event.client_payload.title || github.event.client_payload.text || github.event.inputs.topic }}
           SITE_STYLE: ${{ github.event.client_payload.style || github.event.client_payload.theme || github.event.client_payload.design || github.event.client_payload.color || github.event.client_payload.mode || github.event.inputs.style }}
           SITE_LANG: ${{ github.event.client_payload.lang || github.event.client_payload.language || github.event.inputs.lang }}
