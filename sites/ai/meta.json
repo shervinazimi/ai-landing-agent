@@ -1,0 +1,41 @@
+{
+  "slug": "ai",
+  "title": "فروشگاه لباس بچه شروین AI",
+  "topic": "فروشگاه لباس بچه",
+  "style": "تم روشن",
+  "lang": "fa",
+  "layout": "minimal-light",
+  "visibility": "public",
+  "models": {
+    "agent1": "gemini-3.5-flash-lite",
+    "agent2": "gemini-4-hydrogen"
+  },
+  "images": [
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Toastrack_tram_%28later_classified_Type_B%29_and_horse_tram%2C_O%27Connell_and_Ward_Streets_intersection%2C_North_Adelaide_ca_1909_%28SLSA_B8225_cropped%29.jpg",
+      "alt": "File:Toastrack tram (later classified Type B) and horse tram, O'Connell and Ward Streets intersection, North Adelaide ca 1909 (SLSA B8225 cropped).jpg",
+      "credit": "\"File:Toastrack tram (later classified Type B) and horse tram, O'Connell and Ward Streets intersection, North Adelaide ca 1909 (SLSA B8225 cropped).jpg\" by Gordon Walker. is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/deed.en.",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=74834631"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/DSCF0899_A_vendor_arranges_rows_of_denim_shorts_on_a_rack_at_an_outdoor_market_while_children_play_nearby.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "alt": "DSCF0899 A vendor arranges rows of denim shorts on a rack at an outdoor market while children play nearby",
+      "credit": "\"DSCF0899 A vendor arranges rows of denim shorts on a rack at an outdoor market while children play nearby\" by PattayaPatrol is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=196039904"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/The_Voice_Kids_sign_at_We_Fashion%2C_Winschoten_%282020%29_01_%28cropped%29.jpg",
+      "alt": "The Voice Kids sign at We Fashion, Winschoten (2020) 01 (cropped)",
+      "credit": "\"The Voice Kids sign at We Fashion, Winschoten (2020) 01 (cropped)\" by Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 10:52, 2 June 2020 (UTC) is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=163014716"
+    },
+    {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/The_Voice_Kids_sign_at_We_Fashion%2C_Winschoten_%282020%29_01.jpg",
+      "alt": "The Voice Kids sign at We Fashion, Winschoten (2020) 01",
+      "credit": "\"The Voice Kids sign at We Fashion, Winschoten (2020) 01\" by Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 10:52, 2 June 2020 (UTC) is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.",
+      "source": "https://commons.wikimedia.org/w/index.php?curid=90887468"
+    }
+  ],
+  "branding": true,
+  "createdAt": "2026-12-23T17:35:30.306Z"
+}
