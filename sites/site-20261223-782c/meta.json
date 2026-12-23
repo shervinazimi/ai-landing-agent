@@ -1,0 +1,41 @@
+{
+  "slug": "site-20261223-782c",
+  "title": "فروشگاه پوشاک کودک و نوزاد شروین",
+  "topic": "فروشگاه لباس بچه",
+  "style": "تم روشن استفاده بیشتر از رنگ سبز",
+  "lang": "fa",
+  "layout": "split-hero",
+  "visibility": "public",
+  "models": {
+    "agent1": "gemini-3.8-flash",
+    "agent2": "gemini-3.5-flash-lite"
+  },
+  "images": [
+    {
+      "url": "https://images.unsplash.com/photo-1622218286192-95f6a20083c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8MXx8Y2hpbGRyZW4lMjBjbG90aGluZyUyMHJhY2t8ZW58MXwwfHx8MTc5ODA0OTI4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "clothes hanged on clothes hanger",
+      "credit": "Photo by Markus Spiske on Unsplash",
+      "source": "https://unsplash.com/photos/clothes-hanged-on-clothes-hanger-TXvCcWl3nEI"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1560859259-fcf2b952aed8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8Mnx8Y2hpbGRyZW4lMjBjbG90aGluZyUyMHJhY2t8ZW58MXwwfHx8MTc5ODA0OTI4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "assorted-color apparel lot",
+      "credit": "Photo by Baby Natur on Unsplash",
+      "source": "https://unsplash.com/photos/assorted-color-apparel-lot-O3kaBMOuJrQ"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1560506840-ec148e82a604?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8MXx8YmFieSUyMGFwcGFyZWwlMjBib3V0aXF1ZXxlbnwxfDB8fHwxNzk4MDQ5MjkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "assorted-color long-sleeved dresses",
+      "credit": "Photo by Baby Natur on Unsplash",
+      "source": "https://unsplash.com/photos/assorted-color-long-sleeved-dresses-aNGHqUAITYc"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1766918780914-e19d9de76d85?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8Mnx8YmFieSUyMGFwcGFyZWwlMjBib3V0aXF1ZXxlbnwxfDB8fHwxNzk4MDQ5MjkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "Baby clothes hanging on a rack with shoes below shoes",
+      "credit": "Photo by jackson kondili on Unsplash",
+      "source": "https://unsplash.com/photos/baby-clothes-hanging-on-a-rack-with-shoes-below-shoes-x5VhI538fII"
+    }
+  ],
+  "branding": true,
+  "createdAt": "2026-12-23T18:09:48.618Z"
+}
