@@ -35,9 +35,13 @@ const LAYOUTS = {
   "magazine": "Magazine layout: oversized headline, photo strip, numbered sections with strong rules/dividers.",
 };
 
-const topic = (process.env.SITE_TOPIC || process.env.SITE_PROMPT || "").trim() ||
+// اگر ربات متن کامل را در topic بفرستد («موضوع - تم روشن - رنگ سبز»)،
+// بخش‌های بعد از خط تیره به‌عنوان سبک جدا می‌شوند تا تم و رنگ گم نشوند.
+const rawTopic = (process.env.SITE_TOPIC || process.env.SITE_PROMPT || "").trim();
+const topicParts = rawTopic.split(/\s+[-–—]\s+/).map((s) => s.trim()).filter(Boolean);
+const topic = topicParts[0] ||
   "Autonomous AI agent pipeline that designs and deploys custom business landing pages in minutes";
-const style = (process.env.SITE_STYLE || "").trim();
+const style = [(process.env.SITE_STYLE || "").trim(), ...topicParts.slice(1)].filter(Boolean).join(" - ");
 const requestedLang = (process.env.SITE_LANG || "").trim().toLowerCase(); // fa | en | ""
 const visibility = (process.env.SITE_VISIBILITY || "public").trim().toLowerCase() === "private" ? "private" : "public";
 const rebuild = process.env.SITE_REBUILD === "1";
@@ -115,8 +119,8 @@ Design the blueprint for a landing page about the topic below. Do NOT write HTML
 Rules:
 1. brandName MUST be "${BRAND.name}".
 2. ${langRule}
-3. theme.mode: "light" only if the topic/style asks for a light/minimal look; otherwise "dark".
-4. imageQueries: 3 short English photo search phrases (2-4 words each) for real stock photos that fit this exact topic, e.g. "modern coffee shop interior".
+3. theme.mode: "light" if the topic/style asks for a light look (تم روشن / light), "dark" if it asks for dark (تم تیره / dark); otherwise choose what fits the topic. If the style names a color (e.g. سبز/green, آبی/blue), primaryColor and accentColor MUST be shades of that color.
+4. imageQueries: 3 short English photo search phrases (2-4 words each) naming concrete visible scenes/objects of this exact business, e.g. "children clothing rack", "kids fashion store". Never abstract words like "innovation" or "success".
 5. layout: choose exactly one of ${Object.keys(LAYOUTS).join(", ")} — the one that best fits the topic and style.
 6. Copy must be specific to the topic, never generic filler. No invented statistics presented as facts; metrics are illustrative labels.
 
@@ -219,7 +223,7 @@ async function runAgent2(blueprint, images) {
   const prompt = `
 You are an award-winning frontend engineer. Build a complete single-file responsive HTML5 landing page from the JSON blueprint.
 Layout concept (follow it strictly): ${LAYOUTS[blueprint.layout]}
-Theme mode: ${blueprint.theme.mode} — respect it 100%. Palette from the blueprint.
+Theme mode: ${blueprint.theme.mode} — respect it 100%. Use the blueprint palette exactly: background ${blueprint.theme.backgroundColor}, surface ${blueprint.theme.surfaceColor}, text ${blueprint.theme.textColor}, primary ${blueprint.theme.primaryColor}, accent ${blueprint.theme.accentColor}. Primary/accent must visibly dominate buttons, headings accents and highlights; do not substitute your own colors.
 ${imageBlock}
 
 Requirements:
