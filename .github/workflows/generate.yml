@@ -51,13 +51,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Show dispatch payload fields
+        if: github.event_name == 'repository_dispatch'
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          p = json.loads(os.environ.get("PAYLOAD") or "{}")
+          print("payload fields:", {k: (str(v)[:80]) for k, v in p.items()})
+          PY
+
       - name: Run AI Landing Agent
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          SITE_TOPIC: ${{ github.event.client_payload.topic || github.event.inputs.topic }}
-          SITE_STYLE: ${{ github.event.client_payload.style || github.event.inputs.style }}
-          SITE_LANG: ${{ github.event.client_payload.lang || github.event.inputs.lang }}
+          SITE_TOPIC: ${{ github.event.client_payload.topic || github.event.client_payload.title || github.event.client_payload.text || github.event.inputs.topic }}
+          SITE_STYLE: ${{ github.event.client_payload.style || github.event.client_payload.theme || github.event.client_payload.design || github.event.client_payload.color || github.event.client_payload.mode || github.event.inputs.style }}
+          SITE_LANG: ${{ github.event.client_payload.lang || github.event.client_payload.language || github.event.inputs.lang }}
           SITE_SLUG: ${{ github.event.client_payload.slug || github.event.inputs.slug }}
           SITE_VISIBILITY: ${{ github.event.client_payload.visibility || github.event.inputs.visibility || 'public' }}
         run: node generate_page.mjs
