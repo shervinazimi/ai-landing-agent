@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "optometry-fa",
+    "title": "نوآوری در اپتومتری",
+    "lang": "fa",
+    "layout": "legacy",
+    "createdAt": "2026-12-19T08:48:00Z",
+    "url": "sites/optometry-fa/"
+  },
+  {
+    "slug": "sports-equipment-fa",
+    "title": "تجهیزات ورزشی هوشمند",
+    "lang": "fa",
+    "layout": "legacy",
+    "createdAt": "2026-12-18T16:49:00Z",
+    "url": "sites/sports-equipment-fa/"
+  },
+  {
+    "slug": "pastry-ai-fa",
+    "title": "هنر قنادی و هوش مصنوعی",
+    "lang": "fa",
+    "layout": "legacy",
+    "createdAt": "2026-12-17T16:58:00Z",
+    "url": "sites/pastry-ai-fa/"
+  },
+  {
+    "slug": "cafe-management-fa",
+    "title": "مدیریت هوشمند کافی‌شاپ",
+    "lang": "fa",
+    "layout": "legacy",
+    "createdAt": "2026-12-16T17:52:00Z",
+    "url": "sites/cafe-management-fa/"
+  },
+  {
+    "slug": "commerce-intelligence",
+    "title": "Autonomous Commerce Intelligence",
+    "lang": "en",
+    "layout": "legacy",
+    "createdAt": "2026-12-16T17:26:00Z",
+    "url": "sites/commerce-intelligence/"
+  },
+  {
+    "slug": "ophthalmic-diagnostics",
+    "title": "Autonomous Ophthalmic Diagnostics",
+    "lang": "en",
+    "layout": "legacy",
+    "createdAt": "2026-12-16T17:11:00Z",
+    "url": "sites/ophthalmic-diagnostics/"
+  },
+  {
+    "slug": "autonomous-pipelines",
+    "title": "Autonomous Pipelines",
+    "lang": "en",
+    "layout": "legacy",
+    "createdAt": "2026-12-14T17:27:00Z",
+    "url": "sites/autonomous-pipelines/"
+  }
+]

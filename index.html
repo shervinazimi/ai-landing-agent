@@ -1,134 +1,142 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shervin AI | نوآوری در اپتومتری</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root { --bg: #050505; --surface: #0F0F12; --primary: #00F2FF; --accent: #8B5CF6; }
-        body { font-family: 'Vazirmatn', sans-serif; background-color: var(--bg); color: #E2E8F0; scroll-behavior: smooth; }
-        .glass { background: rgba(15, 15, 18, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
-        .neon-text { text-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
-        .gradient-border { border-image: linear-gradient(to bottom, #00F2FF, #8B5CF6) 1; }
-        
-        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
-        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 20px rgba(0,242,255,0.2); } 50% { box-shadow: 0 0 40px rgba(139,92,246,0.4); } }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shervin AI | AI Landing Agent</title>
+<meta name="description" content="A two-agent AI pipeline by Shervin Azimi that designs and deploys complete landing pages from a short brief — in English or Persian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{font-family:Inter,system-ui,sans-serif;background:#070b16;color:#e5e7eb}
+  .grad{background:linear-gradient(92deg,#a78bfa,#60a5fa,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(10px)}
+  .glow{box-shadow:0 0 60px -12px rgba(124,58,237,.55)}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .floaty{animation:floaty 6s ease-in-out infinite}
+  .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .card iframe{width:200%;height:200%;transform:scale(.5);transform-origin:top left;border:0;pointer-events:none;background:#0a0e1c}
+  .chip[aria-pressed="true"]{background:linear-gradient(92deg,#7c3aed,#2563eb);color:#fff;border-color:transparent}
+</style>
 </head>
-<body class="overflow-x-hidden">
-
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass border-b border-white/10 p-4">
-        <div class="container mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2L2 16L16 30L30 16L16 2Z" stroke="#00F2FF" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#8B5CF6"/></svg>
-                <span class="font-bold text-xl tracking-tighter">Shervin<span class="text-[#00F2FF]">AI</span></span>
-            </div>
-            <div class="hidden md:flex gap-6 font-light text-sm">
-                <a href="#features" class="hover:text-[#00F2FF] transition">ویژگی‌ها</a>
-                <a href="#workflow" class="hover:text-[#00F2FF] transition">گردش‌کار</a>
-                <a href="#faq" class="hover:text-[#00F2FF] transition">سوالات متداول</a>
-            </div>
-            <button onclick="openModal()" class="px-6 py-2 bg-white text-black font-bold rounded-full hover:bg-[#00F2FF] transition">شروع سریع</button>
-        </div>
+<body>
+<header class="sticky top-0 z-50 border-b border-white/10 bg-[#070b16]/85 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="./" class="flex items-center gap-2 font-extrabold text-white">
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-600 via-blue-600 to-cyan-500">✦</span>
+      Shervin AI
+    </a>
+    <nav class="hidden gap-7 text-sm text-slate-300 md:flex">
+      <a class="hover:text-white" href="#how">How it works</a>
+      <a class="hover:text-white" href="#gallery">Gallery</a>
+      <a class="hover:text-white" href="#about">About</a>
     </nav>
+    <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" rel="noopener noreferrer"
+       class="rounded-full bg-gradient-to-r from-violet-600 to-blue-600 px-4 py-2 text-sm font-semibold text-white">View on GitHub</a>
+  </div>
+</header>
 
-    <!-- Hero -->
-    <header class="min-h-screen pt-32 flex items-center justify-center container mx-auto px-6">
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="space-y-6">
-                <span class="px-4 py-1 border border-[#00F2FF] text-[#00F2FF] rounded-full text-xs font-mono">نوآوری در تجهیزات اپتومتری</span>
-                <h1 class="text-5xl md:text-7xl font-black leading-tight">دقت فراتر از تصور؛ <span class="text-[#8B5CF6]">هوش مصنوعی</span> در خدمت چشم‌پزشکی</h1>
-                <p class="text-lg opacity-80 max-w-lg">تلفیق لنزهای هوشمند و تحلیل‌های مبتنی بر هوش مصنوعی برای تشخیص‌های دقیق‌تر، سریع‌تر و بهینه‌تر.</p>
-                <div class="flex gap-4">
-                    <button class="px-8 py-4 bg-[#00F2FF] text-black font-bold rounded-lg hover:shadow-[0_0_20px_#00F2FF] transition">Explore Shervin AI</button>
-                    <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="px-8 py-4 border border-white/20 rounded-lg hover:bg-white/5 transition">مشاهده در GitHub</a>
-                </div>
-            </div>
-            <div class="relative w-full aspect-square max-w-md mx-auto animate-float">
-                <div class="absolute inset-0 bg-[#8B5CF6]/20 blur-3xl rounded-full"></div>
-                <div class="glass w-full h-full rounded-2xl flex items-center justify-center border-2 border-[#00F2FF]/30 p-8 shadow-[0_0_50px_rgba(0,242,255,0.1)]">
-                    <div class="w-full h-full bg-[#050505] rounded-xl flex items-center justify-center border border-[#00F2FF]/50 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/circuit-board.png')] opacity-20"></div>
-                        <span class="text-xs text-[#00F2FF] font-mono animate-pulse">LIVE DIAGNOSTIC STREAM: ANALYZING RETINA...</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Features -->
-    <section id="features" class="py-24 container mx-auto px-6">
-        <h2 class="text-3xl font-bold mb-16 text-center">قابلیت‌های کلیدی</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="glass p-8 rounded-2xl reveal hover:border-[#00F2FF] transition-all">
-                <div class="text-[#00F2FF] text-4xl font-black mb-4">99.9%</div>
-                <h3 class="text-xl font-bold mb-2">تحلیل آنی لنز</h3>
-                <p class="opacity-70">استفاده از الگوریتم‌های بینایی ماشین برای اسکن و تحلیل عیوب لنز در کسری از ثانیه.</p>
-            </div>
-            <div class="glass p-8 rounded-2xl reveal hover:border-[#8B5CF6] transition-all">
-                <div class="text-[#8B5CF6] text-4xl font-black mb-4">40%</div>
-                <h3 class="text-xl font-bold mb-2">تجهیزات هوشمند</h3>
-                <p class="opacity-70">یکپارچه‌سازی سخت‌افزارهای مدرن با مدل‌های یادگیری عمیق جهت خودکارسازی معاینه.</p>
-            </div>
-            <div class="glass p-8 rounded-2xl reveal hover:border-[#00F2FF] transition-all">
-                <div class="text-[#00F2FF] text-4xl font-black mb-4">AI</div>
-                <h3 class="text-xl font-bold mb-2">پیش‌بینی داده‌محور</h3>
-                <p class="opacity-70">پیش‌بینی نیازهای بینایی بیمار با تحلیل دقیق داده‌های دریافتی از لنزهای هوشمند.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="py-24 bg-[#0A0A0C]">
-        <div class="container mx-auto px-6 max-w-3xl">
-            <h2 class="text-3xl font-bold mb-12 text-center">سوالات متداول</h2>
-            <div class="space-y-4">
-                <details class="glass p-6 rounded-xl cursor-pointer">
-                    <summary class="font-bold outline-none">آیا با تجهیزات فعلی مطب سازگار است؟</summary>
-                    <p class="mt-4 opacity-70">بله، سیستم ما به گونه‌ای طراحی شده که با اکثر تجهیزات استاندارد چشم‌پزشکی از طریق درگاه‌های انتقال داده متصل شود.</p>
-                </details>
-                <details class="glass p-6 rounded-xl cursor-pointer">
-                    <summary class="font-bold outline-none">چگونه به کدهای منبع دسترسی داشته باشم؟</summary>
-                    <p class="mt-4 opacity-70">می‌توانید از طریق صفحه گیت‌هاب رسمی ما به پروژه‌های اپن‌سورس و مستندات فنی دسترسی پیدا کنید.</p>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 border-t border-white/10 text-center">
-        <p class="font-mono mb-4">Autonomous Pipeline by Shervin AI</p>
-        <div class="flex justify-center gap-6">
-            <a href="https://github.com/shervinazimi/ai-landing-agent" target="_blank" class="hover:text-[#00F2FF]">GitHub</a>
-            <a href="https://x.com/aiwithshervin" target="_blank" class="hover:text-[#8B5CF6]">@aiwithshervin</a>
-        </div>
-    </footer>
-
-    <!-- Modal -->
-    <div id="modal" class="fixed inset-0 bg-black/80 hidden z-[100] items-center justify-center p-6">
-        <div class="glass p-8 rounded-2xl max-w-lg w-full relative">
-            <button onclick="closeModal()" class="absolute top-4 left-4 text-2xl">&times;</button>
-            <h3 class="text-2xl font-bold mb-4">ارتباط با شروین عظیمی</h3>
-            <p class="mb-6 opacity-70">برای دریافت دمو و راهنمایی‌های فنی، اطلاعات خود را وارد کنید.</p>
-            <input type="email" placeholder="ایمیل شما" class="w-full bg-transparent border border-white/20 p-3 rounded-lg mb-4">
-            <button class="w-full py-3 bg-[#00F2FF] text-black font-bold rounded-lg">ارسال درخواست</button>
-        </div>
+<main class="mx-auto max-w-6xl px-5">
+  <section class="py-20 text-center md:py-28">
+    <span class="glass inline-block rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-cyan-300">TWO-AGENT PIPELINE · NODE.JS · GEMINI API</span>
+    <h1 class="mx-auto mt-7 max-w-3xl text-4xl font-extrabold leading-tight text-white md:text-6xl">
+      A landing page from one short brief, <span class="grad">designed and deployed by AI agents</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-slate-300">
+      Send a topic — Agent 1 architects the copy, theme and layout, Agent 2 builds the page with real photos.
+      Every result lands in its own URL and joins the gallery below. English and Persian, LTR and RTL.
+    </p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
+      <a href="#gallery" class="glow rounded-full bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-6 py-3 font-semibold text-white">See generated pages</a>
+      <a href="#how" class="glass rounded-full px-6 py-3 font-semibold text-slate-100">How it works</a>
     </div>
+    <div class="floaty glass mx-auto mt-14 max-w-xl rounded-2xl p-5 text-left text-sm text-cyan-200" style="font-family:'JetBrains Mono',monospace">
+      <span class="text-slate-400">$</span> brief: "smart café management, Persian, dark"<br>
+      <span class="text-violet-300">agent1</span> → blueprint.json · layout: bento · photos: 4<br>
+      <span class="text-blue-300">agent2</span> → sites/cafe-management/ · deployed ✓
+    </div>
+  </section>
 
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        
-        function openModal() { document.getElementById('modal').style.display = 'flex'; }
-        function closeModal() { document.getElementById('modal').style.display = 'none'; }
-    </script>
+  <section id="how" class="reveal py-14">
+    <h2 class="text-3xl font-bold text-white">How it works</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      <div class="glass rounded-2xl p-6"><div class="text-2xl">🧠</div><h3 class="mt-3 font-bold text-white">1 · Architect agent</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-300">Turns your brief into a structured blueprint: copy, palette, layout concept and photo search terms — in the language of your topic.</p></div>
+      <div class="glass rounded-2xl p-6"><div class="text-2xl">🎨</div><h3 class="mt-3 font-bold text-white">2 · Frontend agent</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-300">Builds a complete responsive page from the blueprint, with real stock photos, animations and an FAQ — one of five layout concepts.</p></div>
+      <div class="glass rounded-2xl p-6"><div class="text-2xl">🚀</div><h3 class="mt-3 font-bold text-white">3 · Deploy &amp; notify</h3>
+        <p class="mt-2 text-sm leading-6 text-slate-300">The page is validated, branded, published at its own URL and added to this gallery. A Telegram message sends you the exact link.</p></div>
+    </div>
+  </section>
+
+  <section id="gallery" class="reveal py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-3xl font-bold text-white">Gallery</h2>
+        <p class="mt-2 text-slate-300">Real pages generated by the pipeline. Click any card to open it.</p>
+      </div>
+      <div class="flex gap-2 text-sm">
+        <button class="chip glass rounded-full px-4 py-2" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip glass rounded-full px-4 py-2" data-filter="en" aria-pressed="false">English</button>
+        <button class="chip glass rounded-full px-4 py-2" data-filter="fa" aria-pressed="false">فارسی</button>
+      </div>
+    </div>
+    <div id="cards" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <p id="empty" class="mt-8 hidden text-slate-400">No pages in this language yet.</p>
+  </section>
+
+  <section id="about" class="reveal py-14">
+    <div class="glass rounded-3xl p-8 md:p-10">
+      <h2 class="text-2xl font-bold text-white">Built by Shervin Azimi</h2>
+      <p class="mt-3 max-w-3xl leading-7 text-slate-300">
+        Deputy bank branch manager with 21 years in banking, now building AI automations for banking, finance
+        and small business. This pipeline is one of his public demos — the same pattern, applied to banking
+        request triage, lives in the
+        <a class="text-cyan-300 underline" href="https://shervinazimi.github.io/banking-request-triage/" target="_blank" rel="noopener noreferrer">Banking Request Triage demo</a>.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/10 py-10 text-center text-sm text-slate-400">
+  <div class="font-bold text-slate-100">Shervin AI</div>
+  <div class="mt-1">Autonomous landing-page pipeline by Shervin Azimi</div>
+  <div class="mt-4 flex justify-center gap-6">
+    <a class="text-indigo-300 hover:text-white" href="https://github.com/shervinazimi" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="text-indigo-300 hover:text-white" href="https://x.com/aiwithshervin" target="_blank" rel="noopener noreferrer">X</a>
+    <a class="text-indigo-300 hover:text-white" href="https://www.linkedin.com/in/shervin-azimi-793a19177" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+const cardsEl = document.getElementById('cards');
+const emptyEl = document.getElementById('empty');
+let pages = [];
+function esc(s){return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function render(filter){
+  const list = pages.filter(p => filter === 'all' || p.lang === filter);
+  emptyEl.classList.toggle('hidden', list.length > 0);
+  cardsEl.innerHTML = list.map(p => `
+    <a href="${p.url}" class="card glass group overflow-hidden rounded-2xl transition hover:-translate-y-1">
+      <div class="relative h-48 overflow-hidden">
+        <iframe loading="lazy" src="${p.url}" title="${esc(p.title)}" tabindex="-1"></iframe>
+      </div>
+      <div class="flex items-center justify-between gap-3 p-4">
+        <span class="font-semibold text-slate-100" ${p.lang==='fa'?'dir="rtl" lang="fa"':''}>${esc(p.title)}</span>
+        <span class="shrink-0 rounded-full border border-white/15 px-2.5 py-0.5 text-xs text-slate-300">${p.lang === 'fa' ? 'فارسی' : 'EN'}</span>
+      </div>
+    </a>`).join('');
+}
+fetch('gallery.json').then(r => r.json()).then(data => { pages = data; render('all'); })
+  .catch(() => { emptyEl.textContent = 'Gallery is being prepared.'; emptyEl.classList.remove('hidden'); });
+document.querySelectorAll('.chip').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  render(btn.dataset.filter);
+}));
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>

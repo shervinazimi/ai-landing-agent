@@ -1,17 +1,25 @@
 {
-  "name": "ai-agency",
+  "name": "ai-landing-agent",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "generate_page.mjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "generate": "node generate_page.mjs",
+    "dry-run": "DRY_RUN=1 SITE_TOPIC='Dry run sample' node generate_page.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": [
+    "ai-agent",
+    "landing-page",
+    "gemini",
+    "automation",
+    "nodejs"
+  ],
+  "author": "Shervin Azimi",
+  "license": "MIT",
+  "description": "Two-agent AI pipeline that designs and deploys landing pages from a brief (Shervin AI)",
   "dependencies": {
     "@google/genai": "^2.30.0",
     "dotenv": "^18.0.10",
     "undici": "^7.30.2"
-  }
+  },
+  "type": "module"
 }

@@ -1,34 +1,48 @@
-# AI Landing Agent
+# AI Landing Agent — Shervin AI
 
-A two-agent pipeline that designs and generates a complete landing page — built with Node.js and the Google Gemini API.
+A two-agent pipeline that designs and deploys a complete landing page from one short brief,
+in English or Persian (LTR/RTL) — built with Node.js and the Google Gemini API.
 
-🔗 **Live demo:** https://shervinazimi.github.io/ai-landing-agent/landing.html
+🔗 **Live site & gallery:** https://shervinazimi.github.io/ai-landing-agent/
 
 ## How it works
-1. **Agent 1 — Architect & Copywriter:** turns a brief into a structured JSON blueprint (brand, theme, hero, features, workflow, FAQ) using Gemini structured output, saved as `blueprint.json`.
-2. **Agent 2 — Frontend Engineer:** turns the blueprint into a complete, responsive, single-file HTML landing page with animations, saved as `index.html` (plus a timestamped copy in `archive/`).
-3. Model calls go through a retry helper with fallback models, so a single model error does not kill the run.
+1. **Agent 1 — Architect & Copywriter** (`gemini-3.8-flash`): turns the brief into a structured
+   JSON blueprint — copy, theme, one of five layout concepts, and photo search terms.
+2. **Photos:** real stock images are fetched for the topic (Pexels with `PEXELS_API_KEY`,
+   otherwise Openverse) and handed to Agent 2 as exact URLs.
+3. **Agent 2 — Frontend Engineer** (`gemini-4-hydrogen`): builds a complete, responsive,
+   single-file HTML page from the blueprint. Output is validated before publishing;
+   the Shervin AI header/footer is injected by the system, not the model.
+4. **Deploy:** each request gets its own folder and URL — `sites/<slug>/` with
+   `index.html`, `blueprint.json` and `meta.json`. Public pages join `gallery.json`
+   and appear on the fixed homepage; private pages stay out of the gallery.
+   A Telegram message reports the exact page link and the models actually used.
+
+Requests arrive via a Telegram bot (`repository_dispatch` with `topic`, optional
+`style`, `lang`, `slug`, `visibility`) or manually through GitHub Actions.
 
 ## Tech stack
-- Node.js (ES modules)
-- Google Gemini API (`@google/genai`) with structured JSON output
-- dotenv for configuration
-- GitHub Actions + GitHub Pages for publishing
+- Node.js (ES modules), `@google/genai` with structured JSON output
+- Pexels / Openverse for topic photos
+- GitHub Actions + GitHub Pages, Telegram Bot API for notifications
 
 ## Run it yourself
 ```bash
 npm install
-# create a .env file with your Gemini API key:
-# GEMINI_API_KEY=your_key_here
-# optional: set SITE_PROMPT to describe the page you want
-node generate_page.mjs
+# .env: GEMINI_API_KEY=...   (optional: PEXELS_API_KEY=..., HTTPS_PROXY=...)
+SITE_TOPIC="Smart café management" SITE_LANG=fa node generate_page.mjs
+# verify the pipeline without an API key:
+npm run dry-run
 ```
 
 ## Why I built it
-I come from 21 years in banking and I build AI automations for real business workflows. This project is part of building in public: tested tools, automations and practical workflows.
+I come from 21 years in banking and build AI automations for real business workflows.
+This is one of my public demos; the same pattern applied to banking lives in
+[Banking Request Triage](https://github.com/shervinazimi/banking-request-triage).
 
 ## Roadmap
-- [ ] Multiple design themes from one blueprint
-- [ ] Automatic A/B variants
-- [ ] One-click deploy
-````
+- [x] Fixed homepage + public gallery, per-request URLs
+- [x] Real topic photos, five layout concepts
+- [ ] Customer photo uploads via the Telegram bot
+- [ ] Accounts and subscriptions (branding-free tier)
+- [ ] Custom domain
