@@ -1,0 +1,35 @@
+{
+  "slug": "site-20261223-bca7",
+  "title": "فروشگاه آنلاین لباس کودک شروین",
+  "topic": "فروشگاه لباس بچه",
+  "style": "تم روشن",
+  "lang": "fa",
+  "layout": "minimal-light",
+  "visibility": "public",
+  "models": {
+    "agent1": "gemini-3.1-flash-lite",
+    "agent2": "gemini-4-hydrogen"
+  },
+  "images": [
+    {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL2FpYzg5Mzc0LWltYWdlLmpwZw.jpg",
+      "alt": "Poet Sojo Henjo, series 'Modern",
+      "credit": "\"Poet Sojo Henjo, series 'Modern\" by artinstitutechicago is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "source": "https://www.rawpixel.com/image/8949530/image-cartoon-person-art"
+    },
+    {
+      "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL2FpYzg5Mzc5LWltYWdlLmpwZw.jpg",
+      "alt": "Poet Fun'ya no Yasuhide, series",
+      "credit": "\"Poet Fun'ya no Yasuhide, series\" by artinstitutechicago is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "source": "https://www.rawpixel.com/image/8949436/image-cartoon-person-art"
+    },
+    {
+      "url": "https://cdn.stocksnap.io/img-thumbs/960w/SVJE4G0VUO.jpg",
+      "alt": "Autumn Outdoors",
+      "credit": "\"Autumn Outdoors\" by Dana Tentis is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+      "source": "https://stocksnap.io/photo/autumn-outdoors-SVJE4G0VUO"
+    }
+  ],
+  "branding": true,
+  "createdAt": "2026-12-23T17:25:02.746Z"
+}
