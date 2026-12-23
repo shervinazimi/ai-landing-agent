@@ -192,6 +192,15 @@ async function fetchImages(queries) {
   const images = [];
   for (const q of (queries || []).slice(0, 3)) {
     try {
+      if (process.env.UNSPLASH_ACCESS_KEY) {
+        const r = await fetch(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(q)}&per_page=2&orientation=landscape&content_filter=high`,
+          { headers: { Authorization: `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}` } });
+        if (r.ok) {
+          const data = await r.json();
+          for (const p of data.results || []) images.push({ url: p.urls.regular, alt: p.alt_description || q, credit: `Photo by ${p.user.name} on Unsplash`, source: p.links.html });
+          if (data.results?.length) continue;
+        }
+      }
       if (process.env.PEXELS_API_KEY) {
         const r = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(q)}&per_page=2&orientation=landscape`,
           { headers: { Authorization: process.env.PEXELS_API_KEY } });
