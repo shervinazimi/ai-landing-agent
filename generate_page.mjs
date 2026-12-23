@@ -24,7 +24,7 @@ const BRAND = {
 };
 
 // مدل قوی اول؛ جایگزین فقط هنگام خطای سهمیه/دسترسی/موقت.
-const AGENT1_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+const AGENT1_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
 const AGENT2_MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
 
 const LAYOUTS = {
@@ -55,18 +55,25 @@ function isRetryable(err) {
 }
 
 async function generate(models, label, paramsBuilder) {
+  // خطای 503 «ترافیک بالا» موقتی است: چند دور با مکث فزاینده روی همه مدل‌ها تلاش می‌شود.
+  const waits = [8000, 20000, 45000];
   let lastErr;
-  for (const model of models) {
-    try {
-      console.log(`⏳ [${label}] مدل: ${model}`);
-      const res = await ai.models.generateContent(paramsBuilder(model));
-      usedModels[label] = model;
-      return res;
-    } catch (err) {
-      lastErr = err;
-      console.warn(`⚠️ [${label}] خطا در ${model}: ${err.status || err.code || err.message}`);
-      if (!isRetryable(err)) throw err;
-      await new Promise((r) => setTimeout(r, 4000));
+  for (let round = 0; round <= waits.length; round++) {
+    for (const model of models) {
+      try {
+        console.log(`⏳ [${label}] مدل: ${model}${round ? ` (دور ${round + 1})` : ""}`);
+        const res = await ai.models.generateContent(paramsBuilder(model));
+        usedModels[label] = model;
+        return res;
+      } catch (err) {
+        lastErr = err;
+        console.warn(`⚠️ [${label}] خطا در ${model}: ${err.status || err.code || err.message}`);
+        if (!isRetryable(err)) throw err;
+      }
+    }
+    if (round < waits.length) {
+      console.log(`🕐 همه مدل‌ها موقتاً در دسترس نیستند؛ ${waits[round] / 1000} ثانیه صبر و تلاش دوباره...`);
+      await new Promise((r) => setTimeout(r, waits[round]));
     }
   }
   throw lastErr || new Error(`${label}: همه مدل‌ها ناموفق بودند`);
