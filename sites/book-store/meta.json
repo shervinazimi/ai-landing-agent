@@ -1,0 +1,41 @@
+{
+  "slug": "book-store",
+  "title": "Shervin AI | هوش مصنوعی کتاب‌فروشی",
+  "topic": "Book store",
+  "style": "braun wood",
+  "lang": "fa",
+  "layout": "minimal-light",
+  "visibility": "public",
+  "models": {
+    "agent1": "gemini-3.5-flash-lite",
+    "agent2": "gemini-3.5-flash-lite"
+  },
+  "images": [
+    {
+      "url": "https://images.unsplash.com/photo-1623771702313-39dc4f71d275?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwYm9va3N0b3JlJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5ODEwNDMzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "brown wooden book shelves with books",
+      "credit": "Photo by Dan Wayman on Unsplash",
+      "source": "https://unsplash.com/photos/brown-wooden-book-shelves-with-books-5twimJ0bLFE"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1774070231417-4bf4d2025878?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8Mnx8d29vZGVuJTIwYm9va3N0b3JlJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5ODEwNDMzNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "Interior view of a bookstore with shelves full of books",
+      "credit": "Photo by Christopher Stites on Unsplash",
+      "source": "https://unsplash.com/photos/interior-view-of-a-bookstore-with-shelves-full-of-books-lUVOWdpPEW4"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1719310469053-8c5c0c6803d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8MXx8dmludGFnZSUyMGxpYnJhcnklMjBzaGVsdmVzfGVufDF8MHx8fDE3OTgxMDQzMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "A book shelf filled with lots of books",
+      "credit": "Photo by Bhautik Patel on Unsplash",
+      "source": "https://unsplash.com/photos/a-book-shelf-filled-with-lots-of-books-DWkI7bCokDU"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1526243741027-444d633d7365?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8Mnx8dmludGFnZSUyMGxpYnJhcnklMjBzaGVsdmVzfGVufDF8MHx8fDE3OTgxMDQzMzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "assorted book lot",
+      "credit": "Photo by Ugur Akdemir on Unsplash",
+      "source": "https://unsplash.com/photos/assorted-book-lot-XT-o5O458as"
+    }
+  ],
+  "branding": true,
+  "createdAt": "2026-12-24T09:25:58.662Z"
+}
