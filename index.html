@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shervin AI | AI Landing Agent</title>
 <meta name="description" content="A two-agent AI pipeline by Shervin Azimi that designs and deploys complete landing pages from a short brief — in English or Persian.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -25,7 +28,7 @@
 <header class="sticky top-0 z-50 border-b border-white/10 bg-[#070b16]/85 backdrop-blur">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
     <a href="./" class="flex items-center gap-2 font-extrabold text-white">
-      <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-600 via-blue-600 to-cyan-500">✦</span>
+      <img src="assets/logo.png" alt="Shervin AI logo" class="h-10 w-10 rounded-xl">
       Shervin AI
     </a>
     <nav class="hidden gap-7 text-sm text-slate-300 md:flex">
@@ -85,6 +88,7 @@
     </div>
     <div id="cards" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
     <p id="empty" class="mt-8 hidden text-slate-400">No pages in this language yet.</p>
+    <div id="pager" class="mt-8 flex flex-wrap justify-center gap-2 text-sm"></div>
   </section>
 
   <section id="about" class="reveal py-14">
@@ -114,11 +118,26 @@
 const cardsEl = document.getElementById('cards');
 const emptyEl = document.getElementById('empty');
 let pages = [];
+let currentFilter = 'all';
+let currentPage = 1;
+const PAGE_SIZE = 3;
 function esc(s){return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function render(filter){
+function render(filter, page){
+  currentFilter = filter;
   const list = pages.filter(p => filter === 'all' || p.lang === filter);
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  currentPage = Math.min(Math.max(1, page || 1), totalPages);
+  const pageList = list.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   emptyEl.classList.toggle('hidden', list.length > 0);
-  cardsEl.innerHTML = list.map(p => `
+  const pagerEl = document.getElementById('pager');
+  pagerEl.innerHTML = totalPages > 1 ? Array.from({length: totalPages}, (_, i) => `
+    <button data-page="${i + 1}" aria-pressed="${i + 1 === currentPage}"
+      class="chip glass rounded-full px-4 py-2">${i + 1}</button>`).join('') : '';
+  pagerEl.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => {
+    render(currentFilter, Number(btn.dataset.page));
+    document.getElementById('gallery').scrollIntoView({behavior: 'smooth'});
+  }));
+  cardsEl.innerHTML = pageList.map(p => `
     <a href="${p.url}" class="card glass group overflow-hidden rounded-2xl transition hover:-translate-y-1">
       <div class="relative h-48 overflow-hidden">
         <iframe loading="lazy" src="${p.url}" title="${esc(p.title)}" tabindex="-1"></iframe>
