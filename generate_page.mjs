@@ -16,7 +16,7 @@ if (proxyUrl && !process.env.GITHUB_ACTIONS) {
 const BRAND = {
   name: "Shervin AI",
   creator: "Shervin Azimi",
-  siteUrl: "https://shervinai.com/",
+  siteUrl: "https://shervinai.ir/",
   logoUrl: "https://shervinai.com/assets/logo.png",
   githubUrl: "https://github.com/shervinazimi",
   repoUrl: "https://github.com/shervinazimi/ai-landing-agent",
@@ -283,9 +283,8 @@ function injectBranding(html, blueprint, images) {
 <div style="height:30px"></div>`;
   const footer = `<div dir="ltr" style="padding:12px 16px;text-align:center;font:400 12px/1.6 Inter,system-ui,sans-serif;color:#9ca3af;background:#070b16">
 <span style="font-weight:700;color:#e5e7eb"><img src="${BRAND.logoUrl}" alt="${BRAND.name} logo" style="width:20px;height:20px;border-radius:6px;vertical-align:-5px"> ${BRAND.name}</span> · by ${BRAND.creator} ·
-<a href="${BRAND.githubUrl}" target="_blank" rel="noopener noreferrer" style="color:#c7d2fe">GitHub</a> ·
-<a href="${BRAND.xUrl}" target="_blank" rel="noopener noreferrer" style="color:#c7d2fe">X</a> ·
-<a href="${BRAND.linkedinUrl}" target="_blank" rel="noopener noreferrer" style="color:#c7d2fe">LinkedIn</a>${credits ? `<div style="font-size:10px;opacity:.65;margin-top:4px">${credits}</div>` : ""}
+<a href="${BRAND.siteUrl}" target="_blank" rel="noopener noreferrer" style="color:#c7d2fe">shervinai.ir</a> ·
+<a href="https://instagram.com/aiwithshervin" target="_blank" rel="noopener noreferrer" style="color:#c7d2fe">Instagram</a>${credits ? `<div style="font-size:10px;opacity:.65;margin-top:4px">${credits}</div>` : ""}
 </div>`;
   let out = html.replace(/<body([^>]*)>/i, `<body$1>\n${bar}`);
   out = out.replace(/<\/body>/i, `${footer}\n</body>`);
