@@ -1,0 +1,41 @@
+{
+  "slug": "site-20261226-fdc8",
+  "title": "شرکت احسان | پیشرو در توسعه نرم‌افزار و بازی‌های ویدئویی",
+  "topic": "شرکت احسان تولید نرم افزار و بازی",
+  "style": "تم تیره مدرن",
+  "lang": "fa",
+  "layout": "dark-neon",
+  "visibility": "public",
+  "models": {
+    "agent1": "gemini-3.8-flash",
+    "agent2": "gemini-3.5-flash-lite"
+  },
+  "images": [
+    {
+      "url": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8MXx8cHJvZ3JhbW1lcnMlMjBjb2RlJTIwc2NyZWVufGVufDF8MHx8fDE3OTgzMTQxMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "lines of HTML codes",
+      "credit": "Photo by Florian Olivo on Unsplash",
+      "source": "https://unsplash.com/photos/lines-of-html-codes-4hbJ-eymZ1o"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8Mnx8cHJvZ3JhbW1lcnMlMjBjb2RlJTIwc2NyZWVufGVufDF8MHx8fDE3OTgzMTQxMjB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "a computer screen with a bunch of code on it",
+      "credit": "Photo by Chris Ried on Unsplash",
+      "source": "https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-code-on-it-ieic5Tq8YMk"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8MXx8bW90aW9uJTIwY2FwdHVyZSUyMHN0dWRpb3xlbnwxfDB8fHwxNzk4MzE0MTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "camera studio set up",
+      "credit": "Photo by Alexander Dummer on Unsplash",
+      "source": "https://unsplash.com/photos/camera-studio-set-up-aS4Duj2j7r4"
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1554941829-202a0b2403b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTcyNDU4fDB8MXxzZWFyY2h8Mnx8bW90aW9uJTIwY2FwdHVyZSUyMHN0dWRpb3xlbnwxfDB8fHwxNzk4MzE0MTIwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "alt": "black folding chair on canvas",
+      "credit": "Photo by Keagan Henman on Unsplash",
+      "source": "https://unsplash.com/photos/black-folding-chair-on-canvas-pPxJTtxfV1A"
+    }
+  ],
+  "branding": true,
+  "createdAt": "2026-12-26T19:46:48.033Z"
+}
