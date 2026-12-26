@@ -337,7 +337,7 @@ async function main() {
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(meta, null, 2) + "\n", "utf-8");
   updateGallery();
 
-  const result = { slug, title: blueprint.title, lang: meta.lang, visibility, models: meta.models, url: `${BRAND.siteUrl}sites/${slug}/` };
+  const result = { slug, title: blueprint.title, lang: meta.lang, visibility, models: meta.models, url: `https://shervinai.com/sites/${slug}/` };
   fs.writeFileSync(".result.json", JSON.stringify(result, null, 2) + "\n", "utf-8");
   console.log(`🚀 ساخته شد: sites/${slug}/  →  ${result.url}`);
 }
